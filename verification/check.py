@@ -12,7 +12,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 V = ROOT / "verification"
-PAPER_PDF = "Polynomial Calculus and Resolution over Parities on Random Ramsey Formulas.pdf"
+PAPER_PDF = "paper.pdf"
 CORE = "20bd4fd94fb51e3bae85f656e3f4d61cfa522c7f63982c7927808017afdb3c71"
 CATALOGUE = "cfd54fa6cbc183f682f4bd4e609b9800edcb6077c848d2da4fcb01e3659e4f13"
 TYPES = "345fa7e86f794a7396a01e20660e6988c32cd4ebd13d83b2dde68e7800053491"
@@ -43,7 +43,7 @@ def manifest(path):
     entries = {}
     for line in path.read_text(encoding="utf-8").splitlines():
         code, name = line.split("  ", 1)
-        valid_name = name == PAPER_PDF or re.fullmatch(r"[a-zA-Z0-9_./-]+", name)
+        valid_name = re.fullmatch(r"[a-zA-Z0-9_./-]+", name)
         need(name not in entries and valid_name, name)
         item = ROOT
         for part in name.split("/"):

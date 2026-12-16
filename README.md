@@ -1,6 +1,6 @@
 # Polynomial Calculus and Resolution over Parities on Random Ramsey Formulas
 
-[**Read the paper (PDF)**](Polynomial%20Calculus%20and%20Resolution%20over%20Parities%20on%20Random%20Ramsey%20Formulas.pdf) · [LaTeX](paper/main.tex) · [Theorems in Lean](verification/INDEX.md) · [Verification scope](VERIFICATION.md) · [Reproduce the checks](REPRODUCE.md)
+[**Read the paper (PDF)**](paper.pdf) · [LaTeX](paper/main.tex) · [Theorems in Lean](verification/INDEX.md) · [Verification scope](VERIFICATION.md) · [Reproduce the checks](REPRODUCE.md)
 
 ## Abstract
 

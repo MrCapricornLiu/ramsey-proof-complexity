@@ -1,6 +1,6 @@
 **Chenghao Liu** · Preprint v1.0.0
 
-[Read the paper](https://github.com/MrCapricornLiu/ramsey-proof-complexity/blob/main/Polynomial%20Calculus%20and%20Resolution%20over%20Parities%20on%20Random%20Ramsey%20Formulas.pdf) · [Browse the Lean proofs](https://github.com/MrCapricornLiu/ramsey-proof-complexity/blob/main/verification/INDEX.md) · [Reproduce the checks](https://github.com/MrCapricornLiu/ramsey-proof-complexity/blob/main/REPRODUCE.md)
+[Read the paper](https://github.com/MrCapricornLiu/ramsey-proof-complexity/blob/main/paper.pdf) · [Browse the Lean proofs](https://github.com/MrCapricornLiu/ramsey-proof-complexity/blob/main/verification/INDEX.md) · [Reproduce the checks](https://github.com/MrCapricornLiu/ramsey-proof-complexity/blob/main/REPRODUCE.md)
 
 Let $G$ be a random graph on $N=2^m$ vertices with edge probability $1/2$. The binary Ramsey formula asserts the existence of a clique or an independent set of size $3m$. We prove that with high probability, simultaneously for all vertex labelings, the minimum polynomial calculus refutation degree is $\Theta(m^2)$ over every field and the shortest resolution over parities refutation has $2^{\Theta(m^2)}$ nodes.
 

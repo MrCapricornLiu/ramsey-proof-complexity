@@ -14,7 +14,8 @@ jobs:
     permissions:
       contents: write
     env:
-      PAPER: Polynomial Calculus and Resolution over Parities on Random Ramsey Formulas.pdf
+      PAPER: paper.pdf
+      TITLE: Polynomial Calculus and Resolution over Parities on Random Ramsey Formulas
     steps:
       - name: Verify the tagged files
         shell: bash
@@ -32,6 +33,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release create "$GITHUB_REF_NAME" "$PAPER#$PAPER" \
+          gh release create "$GITHUB_REF_NAME" "$PAPER" \
             --repo "$GITHUB_REPOSITORY" --verify-tag \
-            --title "${PAPER%.pdf}" --notes-file .github/release-v1.0.0.md
+            --title "$TITLE" --notes-file .github/release-v1.0.0.md
