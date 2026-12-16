@@ -1,0 +1,112 @@
+% Use pdfLaTeX and BibTeX. Repeat pdfLaTeX until the references stabilize.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.13in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Polynomial Calculus and Resolution over Parities on Random Ramsey Formulas},
+            pdfauthor={Chenghao Liu, GPT 6.3 Astra},
+            bookmarksnumbered=true}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\Res}{\mathrm{Res}(\oplus)}
+\newcommand{\clq}{\mathrm{Clique}}
+\newcommand{\bclq}{\mathrm{BlockClique}}
+\newcommand{\cube}[1]{\{0,1\}^{#1}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\Thres}{\Delta}
+\newcommand{\rk}{\rho}
+\newcommand{\bs}{\setminus}
+
+\title{Polynomial Calculus and Resolution over Parities\\
+       on Random Ramsey Formulas}
+\author{Chenghao Liu\thanks{Peking University,
+  \href{mailto:chliu@stu.pku.edu.cn}{\texttt{chliu@stu.pku.edu.cn}}}\kern.34em,
+  \quad GPT 6.3 Astra}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G\sim G(N,1/2)$ with $N=2^m$. The binary Ramsey formula
+asserts that $G$ contains a clique or an independent set of size
+$3m$. We prove that, with high probability, the minimum polynomial
+calculus refutation degree is $\Theta(m^2)$ over every field.
+On the same event the shortest refutation in resolution over parities
+has $2^{\Theta(m^2)}$ nodes, even with unrestricted reuse of lines
+and arbitrary sound two-premise inferences. The bounds hold simultaneously for all vertex labelings.
+For each fixed $0<\varepsilon\le1$, with high probability both
+lower bounds hold up to constant factors even after an adversary
+changes up to $N^{2-\varepsilon}$ edges, provided the resulting
+formula remains unsatisfiable.
+
+The main step is a degree lower bound for binary clique in a random
+multipartite graph. A condition on partial cliques lets us reduce the
+number of blocks on which a term can have high degree after cancellation.
+We verify this condition first over the rationals, exposing only part
+of the graph. Integer minors identify finitely many exceptional primes.
+For each such prime we use the unexposed edges of the same graph.
+A common multiplier argument gives the parity bound.
+\end{abstract}
+
+\input{introduction}
+\input{models}
+\input{descent}
+\input{random}
+\input{affine}
+\input{transfer}
+\input{uniform}
+
+\section*{Contributions and AI Use}
+\addcontentsline{toc}{section}{Contributions and AI Use}
+
+Chenghao Liu initiated and directed the project, set the research
+objectives and established the criteria for evaluating results.
+He co-designed and refined the procedures for selecting problems,
+exploring proof strategies, coordinating agents and verifying proofs.
+He selected the results to include in the paper and coordinated
+the review and revision of the manuscript.
+
+For this project, we developed a multi-agent framework for autonomous
+mathematical research and implemented it in Codex using GPT~6.3 Astra
+as the primary reasoning model. GPT~6.3 Astra carried out the main
+mathematical work within this framework. Guided by the research
+objectives and evaluation criteria, the agents autonomously surveyed
+the literature, selected specific open problems, explored competing
+proof strategies, evaluated intermediate results and corrected errors.
+They developed the proofs, ran computational experiments, formalized
+the main results in Lean~4 and drafted the manuscript.
+
+Across several rounds of review, GPT~6.3 Astra, Claude Opus~5.5 and
+Gemini~4 Neon separately reviewed drafts and suggested improvements
+to the mathematical arguments, discussion of related work, organization
+and prose. Appendix~\ref{sec:verification} describes the main results
+verified in Lean~4 and the scope and limitations of that verification.
+
+\bibliographystyle{plain}
+\pdfbookmark[1]{References}{references}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{comparisons}
+\input{verification}
+\end{document}

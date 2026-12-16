@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Ramsey.Paper.Reference",
+  "solution_module": "Ramsey.Paper.Results",
+  "theorem_names": [
+    "BinaryRamsey.Paper.finite",
+    "BinaryRamsey.Paper.asymptotic"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

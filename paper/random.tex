@@ -1,0 +1,517 @@
+\section{Detecting low-degree sections in a random graph}\label{sec:random}
+
+In this section each cross-edge is independently present with
+probability $1/2$. We seek regularity over every field on the same
+graph. Two choices can depend on the graph. Within one field, the
+vertices we expose next depend on the edges already seen. The field
+itself may be chosen after the entire graph is known. We first obtain
+a rank estimate with one error term for all subspaces and all fields.
+Integer minors then let us choose which fields to consider halfway
+through the exposure.
+
+To see the issue with testing individual cliques, recall that even
+extension of all one-vertex cliques allows the cancellation
+in the matching example of Section~\ref{sec:descent}. The test concerns
+all linear combinations of low-degree functions. Counting the rank
+left undetected will let us handle them together.
+
+To prove detection on $s$ parts we use detection on $s-1$ parts.
+Gluing on those $s-1$ parts controls the rank lost when each of
+them is thinned by half. This gives the expected rank
+seen by one newly exposed vertex. We use this estimate repeatedly
+within one field, then explain how to pass to all fields.
+
+\subsection{Ranks and restrictions}
+
+Put $A=|X|^k=\dim\cA$. For subspaces $R,V\subseteq\cA$ write
+\[
+ \rk(R,V)=\dim R-\dim(R\cap V).
+\]
+This is the dimension of the image of $R$ in $\cA/V$. We use the
+following facts about ranks. If $V\subseteq C$, then
+\begin{equation}\label{eq:drop}
+ \rk(R\cap C,V)=\rk(R,V)-\rk(R,C).
+\end{equation}
+If $R\cap\bigcap_j C_j\subseteq V$, then
+$\rk(R,V)\le\sum_j\rk(R,C_j)$, by mapping $R$ to the direct sum
+of the quotients by the $C_j$. For a linear operator $T$,
+$\rk(R,T^{-1}V)=\rk(TR,V)$.
+
+Fix $H$, a set of parts $S$ and $J\subseteq S$.
+Write $q_H(R)=\rk(R,\cM^H(S,J))$ while $S,J$ are understood.
+By a \emph{thinning} of a part we mean a further restriction of its
+active vertices to a specified subset of $X$. The cross-edges do not
+change. A half-sample independently retains each label with probability
+$1/2$, in each part under consideration.
+
+\begin{lemma}\label{lem:exceptional}
+Fix $H$, including its active sets, and use the same Boolean monomials
+to define $U$ over each field. The outcome of \eqref{eq:detect} for one
+triple $(S,i,J)$ depends only on the characteristic. If the inclusion
+holds over $\Q$, it can fail in at most $E=4A^2$ positive characteristics.
+\end{lemma}
+\begin{proof}
+For arbitrary subsets $S,J$
+of $[k]$, including $J\not\subseteq S$, let $d(S,J)=\dim\cM(S,J)$.
+Since $\cM(S\bs\{i\},J)\subseteq\cM(S,J)$, detection is equivalent to
+equality of the dimensions of the intersections of these spaces with
+$L_i$. By the dimension formula for a sum, this is equivalent to
+\begin{align*}
+ &d(S,J\cup\{i\})-d(S,J)\\
+ &\hspace{2em}=d(S\bs\{i\},J\cup\{i\})-d(S\bs\{i\},J).
+\end{align*}
+Every $d(S,J)$ is the rank of a common zero-one matrix with $A$ rows,
+one per full assignment. Include columns for the point masses outside
+$\cK_S$. For each $j\in J$, each fixing of all labels except $j$,
+and each squarefree monomial of degree at most $\ell$ in block $j$,
+include the column equal to that monomial on this fiber and zero
+off it. The two classes of columns span $B_S$ and $L_J$ over any field.
+
+The entries belong to the prime subfield. Extending that field
+does not change which minors vanish. Thus the rank in characteristic
+zero is the rational rank, and in characteristic $p$ it is the rank
+over $\F_p$. No rank can exceed its rational value, since all
+larger minors are zero as integers. Choose one nonzero minor of maximal
+order over $\Q$ for each matrix, using determinant one in rank zero.
+Its absolute determinant is at most $A!$ by expansion, so it has at
+most $\log(A!)\le A^2$ distinct prime divisors. Outside these primes
+its rank is unchanged. A triple uses four matrices.
+\end{proof}
+
+Thus failure in some field is a well-defined event on a finite
+probability space. The exceptional primes may depend on the graph.
+We will apply the lemma when enough randomness is still unexposed
+to treat those primes. A related use of two samples and a short
+list of exceptional primes occurs in Hoffman, Kahle and
+Paquette's work on integer homology~\cite[Lemma~3 and proof of
+Theorem~1]{HKP}. Here the first sample is selected adaptively,
+and the second consists of further rows of the same random graph.
+
+\subsection{Gluing overlapping samples}
+
+\begin{lemma}[Gluing]\label{lem:glue}
+Consider two thinnings $H_1,H_2$ of part $j\in S$ whose label sets
+cover the active labels at $j$ and both contain a common set $C$ of active labels.
+Let $H_0$ be the thinning to $C$.
+If $j\in J$, assume \eqref{eq:detect} in $H_0$ for
+$(S,j,J\bs\{j\})$. Then
+\[
+ \cM^{H_1}(S,J)\cap \cM^{H_2}(S,J)\subseteq \cM^H(S,J).
+\]
+\end{lemma}
+\begin{proof}
+First suppose $j\notin J$. For an array in the intersection,
+choose its decomposition into a vanishing term and a term in $L_J$
+for each $H_a$. At each value of the $j$-th label use one decomposition
+from a thinning containing that value, choosing arbitrarily for an
+inactive value. This is a single decomposition
+for $H$, since multiplication by an indicator in coordinate $j$
+preserves $L_J$ and every active clique is covered at its own label.
+
+If $j\in J$, put $J'=J\bs\{j\}$. Write the common array as
+$f=p_a+v_a$ with $p_a\in L_j$ and $v_a\in\cM^{H_a}(S,J')$.
+The difference $p_a-p_1$ belongs to $L_j\cap\cM^{H_0}(S,J')$,
+since the core $C$ is retained in every thinning. Detection puts it in
+$\cM^{H_0}(S\bs\{j\},J')$. Removing $j$ makes the thinning of $j$
+irrelevant, so this last space is contained in $\cM^{H_a}(S,J')$
+for each $a$. It follows that $f-p_1$ belongs to every
+$\cM^{H_a}(S,J')$. The first case applies to $f-p_1$, and adding
+back $p_1$ proves the inclusion.
+\end{proof}
+
+We now put a distribution on the active sets: independently of all
+cross-edges, each vertex of part $j$ is active independently with
+probability $p_j$.
+
+\begin{lemma}[Retention of rank]\label{lem:retention}
+For the block length $b\ge2$, put $\lambda=2b/(b-1)$.
+Let $0<c\le1$ and $\eta\ge0$.
+Suppose that for every $j\in S$, each triple on $S$ with pivot $j$ fails in some field with
+probability at most $\eta$ whenever
+\[
+ p_j\ge c/(b+1),\qquad p_h\ge c\quad(h\in S\bs\{j\}).
+\]
+Fix $J\subseteq S$ and $T\subseteq S$. There is a nonnegative
+function $e_T(H)$ of the graph and active sets such that
+\begin{equation}\label{eq:retain}
+ q_H(R)\le\lambda^{|T|}\E_w q_{H_w}(R)+e_T(H)
+\end{equation}
+for every realization $H$, every field and every subspace $R$.
+Here $w$ is a fresh half-sample in $T$. If $p_j\ge2c$ on $T$ and
+$p_j\ge c$ on $S\bs T$, then
+$\E_H e_T(H)\le(\lambda^{|T|}-1)A\eta$.
+\end{lemma}
+
+\begin{proof}
+Fix one part $j\in T$. The two thinnings used for gluing should
+overlap, yet each should retain only half the labels in distribution.
+We offset the common group by omitting another group of equal
+probability from both samples. Varying which group we omit lets us
+recover the full rank, at a cost of $b/(b-1)$.
+
+Assign each label independently to one of
+$b+1$ equally likely groups, one common group and ordinary
+groups numbered $1,\ldots,b$. Give each label a further independent
+fair bit. Write $C$ for the active labels in the common group.
+For each $a\in[b]$ make two samples, each retaining $C$
+and omitting group $a$. In the remaining groups one sample takes
+the labels of bit zero and the other those of bit one. Each sample
+has the half-sample law, since
+\[
+             \frac1{b+1}+\frac{b-1}{2(b+1)}=\frac12 .
+\]
+These $2b$ samples are coupled. We use their overlap to compare
+ranks and their identical marginals to average the comparison.
+
+Suppose the common group passes the test in Lemma~\ref{lem:glue}
+over every field when that test is needed. Fix the field and $R$.
+For $I\subseteq[b]$ let $V_I$ be $\cM(S,J)$ after omitting the
+groups in $I$ and put $q_I=\rk(R,V_I)$. If $a\notin I$, gluing gives
+$V_I\cap V_{\{a\}}=V_\varnothing$, and
+$V_I+V_{\{a\}}\subseteq V_{I\cup\{a\}}$. Applying the dimension
+formula to $R\cap V_I$ and $R\cap V_{\{a\}}$ gives
+\[
+ q_\varnothing+q_{I\cup\{a\}}\le q_I+q_{\{a\}} .
+\]
+Set $I=\{1,\ldots,a-1\}$ for $a=2,\ldots,b$. Adding gives
+$(b-1)q_\varnothing+q_{[b]}\le\sum_{a=1}^b q_{\{a\}}$
+by telescoping. Drop the nonnegative term $q_{[b]}$.
+Writing $q_{a,u}$ for the rank in the sample with omitted group $a$
+and bit $u$, we obtain
+\[
+ (b-1)q_\varnothing
+ \le \sum_{a=1}^b q_{\{a\}}
+ \le \sum_{a=1}^b(q_{a,0}+q_{a,1}).
+\]
+The second inequality glues the two samples inside the thinning that
+omits group $a$, and uses the direct-sum bound. The same common group
+works for every gluing.
+
+Let $\mathcal B$ be the event that the required test on the common
+group fails in some field (with $\mathcal B=\varnothing$ when
+$j\notin J$). Since $0\le q_H(R)\le A$, the bound
+\[
+ q_H(R)\le\frac{1}{b-1}\sum_{a=1}^b(q_{a,0}+q_{a,1})
+            + A\,\mathbf 1_{\mathcal B}
+\]
+holds unconditionally. Taking expectations over the marks yields the
+one-part inequality with factor $\lambda=2b/(b-1)$ and additive error
+$d_j(H)=A\,\Prb[\mathcal B\mid H]$, which depends only on $H$ and is
+independent of both $R$ and the field.
+
+Iterate in a fixed order, taking $e_\varnothing=0$ and
+\[
+ e_T(H)=d_j(H)+\lambda\E_w e_{T\bs\{j\}}(H_w),
+\]
+where this $w$ thins only $j$. For fixed $S,J,T$ and thinning order,
+the error depends only on the induced graph and active sets on $S$.
+Upon averaging $H$, the common
+group has activity $p_j/(b+1)\ge c/(b+1)$ at $j$, giving
+$\E d_j\le A\eta$. The half-sample has activity $p_j/2\ge c$ there.
+The remaining parts have unchanged rates in both cases. At each
+subsequent step, the parts already thinned have rates at least $c$,
+and those yet to be thinned have rates at least $2c$.
+The hypothesis applies to these mixed profiles directly. Induction
+and $1+\lambda(\lambda^{|T|-1}-1)\le\lambda^{|T|}-1$ finish the proof.
+\end{proof}
+
+\subsection{Choosing an unused label}
+
+For $i\in[k]$ and $v\in X$, let $T_v f$ be the full array obtained
+by setting the $i$-th argument of $f$ to $v$. It is constant in
+coordinate $i$. Suppose $\dim U\le \Lambda$, $\Lambda\ge1$, and every nonzero
+member of $U$ has at least $d$ nonzero entries, where
+$d$ is an integer with $1\le d\le |X|$.
+
+\begin{lemma}[Interpolation]\label{lem:interpolation}
+Let $i\notin S$, $J\subseteq S$, $V=\cM^H(S,J)$ and $R\subseteq L_i$.
+For any set of fewer than $d$ excluded labels, some remaining $v$ satisfies
+\[
+ \rk(T_v R,V)\ \ge\ \rk(R,V)/\Lambda .
+\]
+\end{lemma}
+\begin{proof}
+Evaluation on the remaining labels is injective on $U$ by the
+distance assumption. Choose a set $Y_0$ of at most $\Lambda$ remaining
+labels whose evaluations span $U^*$. For $f\in R$ this gives a reconstruction
+\[
+ f(x)=\sum_{v\in Y_0} a_v(x_i)(T_vf)(x)
+\]
+with coefficients depending only on $x_i$, the same for every
+section. Since $i\notin S$, multiplication by such coefficients
+preserves $V$. Hence $R\cap\bigcap_{v\in Y_0}T_v^{-1}V\subseteq V$.
+The sum of the ranks on the left of the claimed bound over $Y_0$
+is at least $\rk(R,V)$. If this last rank is zero, any remaining
+label suffices.
+\end{proof}
+
+\subsection{One round of adaptive exposure}
+
+Fix a triple $(S,i,J)$ with $s=|S|$ and put $S'=S\bs\{i\}$.
+First expose only the activity bits and cross-edges on $S'$.
+Denote this information by $H$ and the completed graph on $S$ by
+$\widehat H$. Write $V=\cM^H(S',J)$ over the field under consideration.
+The information still needed is a collection of rows indexed by
+$v\in X$. The row of $v$ consists of the activity bit of $(i,v)$ and
+its edges to the vertices of $S'$. These rows are mutually independent
+given $H$.
+
+For active $(i,v)$, retain in each part of $S'$ only the active
+neighbors of $(i,v)$. Write $H_v$ for the resulting graph with these
+active sets. Its conditional law given $H$ and activity of $(i,v)$
+is that of the half-sample $H_w$ on $S'$. The row imposes the
+constraint
+\[
+ C_v=
+ \begin{cases}
+ T_v^{-1}\cM^{H_v}(S',J) &\text{if $(i,v)$ is active},\\
+ \cA &\text{otherwise}.
+ \end{cases}
+\]
+Two inclusions explain our choice of rank.
+\begin{equation}\label{eq:both}
+ V\subseteq T_v^{-1}V\subseteq C_v,\qquad
+ \cM^{\widehat H}(S,J)\subseteq C_v.
+\end{equation}
+Freezing $i$ preserves $L_J$ and preserves vanishing on $S'$-cliques,
+since $i\notin S'$. Thinning only removes cliques, proving the first
+chain. For the second inclusion, an $S'$-clique in the link of an
+active $v$ extends to an $S$-clique by setting $i$ to $v$.
+
+For the set $Y$ of rows read so far, put
+\[
+ R=L_i\cap\bigcap_{v\in Y} C_v,\qquad x=\rk(R,V).
+\]
+By \eqref{eq:both}, if $x=0$ then
+$L_i\cap\cM^{\widehat H}(S,J)\subseteq R\subseteq V$.
+Thus driving $x$ to zero is sufficient for detection. This reasoning
+also works for a completion in which every unread row is inactive.
+
+\begin{lemma}[One round]\label{lem:round}
+Fix $H$ and let $b\ge2$. Suppose $\dim U\le\Lambda$ and every
+nonzero element of $U$ has weight at least $d=2D\le |X|$, where
+$\Lambda,D$ are positive integers. Suppose $0<\gamma\le1$,
+$p_i\ge4\gamma\lambda^{s-1}$ and, for some $e(H)\ge0$,
+\begin{equation}\label{eq:linkrank}
+ \rk(Q,V)\le \lambda^{s-1}\E_w\rk(Q,\cM^{H_w}(S',J))+e(H)
+ \qquad\text{for every subspace }Q.
+\end{equation}
+Here $\lambda=2b/(b-1)$ and $w$ is a fresh half-sample on $S'$.
+
+Start from any positive-probability history of at most $D$ distinct
+rows, with each choice and the decision to stop determined by $H$
+and the preceding observations. The field for the round may be
+chosen from this history and $H$, provided the hypotheses above
+hold in that field. Recompute $R$ and $V$ there. There is a rule for
+reading $D$ more distinct rows such that, conditional on $H$ and the
+starting history, the probability of positive final rank is at most
+\[
+                   \delta(H)=(1-\gamma)^D A^\Lambda+2e(H).
+\]
+\end{lemma}
+
+\begin{proof}
+A history lists the indices read in order and the values observed.
+For fixed $H$, the event of reaching a particular history places
+no restrictions on the other rows. Indeed, replaying the listed
+values forces the same decisions at each step, whatever values
+the unread rows take. Conditional on this history, those rows
+therefore retain their product law. This argument also applies at
+every subsequent step of the rule below.
+
+\paragraph{Choosing a row.}
+At each step, choose an unread $v$ with
+$y=\rk(T_vR,V)\ge x/\Lambda$ by Lemma~\ref{lem:interpolation},
+using a fixed order to break ties. At most $2D-1<d$ labels are
+excluded. The choice uses only the current history and $H$.
+Read this row and replace $R$ by $R\cap C_v$. By \eqref{eq:drop}
+the rank drops from $x$ to $x-z$ where $z=\rk(R,C_v)$ uses the
+old $R$. Equation~\eqref{eq:both} gives $0\le z\le y\le x$.
+Since $T_v R$ is fixed before reading the row, \eqref{eq:linkrank}
+yields
+\[
+ \E[z\mid H,\text{current history}]
+   =p_i\E_w\rk(T_vR,\cM^{H_w}(S',J))
+   \ge \frac{p_i}{\lambda^{s-1}}(y-e(H)).
+\]
+
+\paragraph{Choosing a potential.}
+If $e(H)\ge1/2$, the bound $2e(H)$ alone suffices. Otherwise, when
+$x>0$ the integer $y$ is at least one and $y-e(H)\ge y/2$.
+Tracking the expected rank itself would give a relative drop
+proportional to $y/x$, which can be as small as $1/\Lambda$.
+We instead track $x^\Lambda$. The inequality $\Lambda y\ge x$
+gives
+\[
+ \frac{(x-z)^\Lambda}{x^\Lambda}
+ \le (1+z/x)^{-\Lambda}
+ \le (1+\Lambda z/x)^{-1}
+ \le \frac{y}{y+z}\le 1-\frac{z}{2y}.
+\]
+The first step uses $(1-z/x)(1+z/x)\le1$, the second uses
+Bernoulli's inequality and the last uses $z\le y$. Taking the
+conditional expectation bounds the new potential by
+\[
+ \left(1-\frac{p_i}{4\lambda^{s-1}}\right)x^\Lambda
+ \le (1-\gamma)x^\Lambda .
+\]
+Zero rank is absorbing and the initial rank is at most $A$.
+Iteration bounds the expected final potential by
+$(1-\gamma)^D A^\Lambda$, and any positive final rank contributes
+at least one.
+\end{proof}
+
+\subsection{Two rounds on one graph}
+
+We now derive \eqref{eq:linkrank} from detection on smaller sets of
+parts. The same $e(H)$ will work in every field. At size $s$, the
+ordinary activity rate required below is $c_s$ and the distinguished
+part may have rate as low as $c_s/(b+1)$. Removing that part and
+thinning the others by half leaves rate at least $c_{s-1}$.
+This is the reason for the factor two between successive levels.
+
+\begin{proposition}\label{prop:prob}
+Let $b\ge2$ and let $1\le r_0\le b/2$ be an integer. Suppose that over every field the Boolean
+monomials defining $U$ give dimension at most $\Lambda$ and minimum nonzero
+weight at least $d=2D$, where $\Lambda,D$ are positive integers and
+$d\le |X|$. Put
+\[
+ c_s=2^{s-r_0},\qquad \gamma=\frac1{4(b+1)2^{r_0}},\qquad
+ \eta_s=(1-\gamma)^D A^\Lambda\big(4\cdot 4^{r_0}(1+E)A\big)^s ,
+\]
+where $E=4A^2$. Fix a triple $(S,i,J)$ with $|S|=s\le r_0$.
+If $p_i\ge c_s/(b+1)$ and $p_j\ge c_s$ for $j\in S\bs\{i\}$,
+then the probability that \eqref{eq:detect} fails in some field
+is at most $\eta_s$.
+\end{proposition}
+
+\begin{proof}
+Induct on $s$, starting with the vacuous case $s=0$. Let $S'=S\bs\{i\}$
+and expose $H$ on $S'$ as in Lemma~\ref{lem:round}. All parts of $S'$
+have rate at least $c_s=2c_{s-1}$. The induction hypothesis on $S'$
+supplies the premise of Lemma~\ref{lem:retention} for
+$c=c_{s-1}$ and $\eta=\eta_{s-1}$. Applying it with $T=S'$ gives
+\eqref{eq:linkrank} simultaneously for all fields and all subspaces,
+with
+\[
+ \E_H e(H)\le(\lambda^{s-1}-1)A\eta_{s-1}.
+\]
+When $s=1$, the set $S'$ is empty, $e(H)=0$ and
+$\eta_0=(1-\gamma)^D A^\Lambda$. For $j\le b/2$ we have
+$(1-1/b)^j\ge1-j/b\ge1/2$, so $\lambda^j\le2^{j+1}$.
+Consequently $4\gamma\lambda^{s-1}\le c_s/(b+1)\le p_i$.
+
+\paragraph{First round.}
+Fix $H$. Run Lemma~\ref{lem:round} over $\Q$ starting with no rows.
+With conditional probability at least $1-\delta(H)$ the final rank
+is zero. In this case let $\widetilde H$ be obtained by deactivating
+every unread vertex of part $i$. Because inactive vertices play no
+role in $\cK_S$, the restricted test on $\widetilde H$ depends only
+on $H$ and the first-round history, and by \eqref{eq:both} it passes
+over $\Q$.
+
+Apply Lemma~\ref{lem:exceptional} to $\widetilde H$, choosing the
+witnessing minors in a fixed order. This gives a list of at most $E$
+primes using no unread rows. In any field in which the restricted
+test passes, restoring the unread vertices preserves detection.
+Indeed, $\cM(S,J)$ can only shrink and $\cM(S',J)$ is unchanged.
+Choosing the minors on the completed graph instead could reveal
+information about the very rows needed next.
+
+\paragraph{Second round for a given prime.}
+Condition on $H$ and the successful first-round history. Fix a listed
+prime $p$. Reinterpret the first $D$ row constraints over $\F_p$,
+retaining all of them. The rank may now be positive. We restart the
+estimate with the bound $A^\Lambda$ on the initial potential.
+Lemma~\ref{lem:round} gives a rule using $D$ more rows and conditional
+failure probability at most $\delta(H)$. A zero final rank implies
+detection on $\widehat H$ over $\F_p$ by \eqref{eq:both}, hence also
+over every field of characteristic $p$.
+
+\paragraph{Combining the fields.}
+Conditional on $H$ and a successful first-round history, applying
+Lemma~\ref{lem:round} separately to each of the at most $E$ listed
+primes on the same pool of unread rows gives conditional failure
+probability at most $\delta(H)$ per prime, hence at most $E\delta(H)$
+by a union bound. Given $H$, the first round over $\Q$ fails with
+probability at most $\delta(H)$. Thus the overall failure probability
+given $H$ is at most $(1+E)\delta(H)$. Averaging over $H$ gives
+\[
+ (1+E)\big((1-\gamma)^D A^\Lambda
+      +2(\lambda^{s-1}-1)A\eta_{s-1}\big)
+ \le \eta_s .
+\]
+Here $(1-\gamma)^D A^\Lambda\le\eta_{s-1}$ and
+$\lambda^{s-1}\le4^{r_0}$. This closes the induction.
+\end{proof}
+
+\subsection{Parameters for Boolean labels}
+
+\begin{lemma}\label{lem:code}
+For $b\ge512$ and $\ell=\floor{b/32}$, the space $U$ of
+degree-at-most-$\ell$ functions has dimension at most
+$\Lambda=2^{\floor{b/4}}$ and minimum nonzero weight at least $d=2^{b-\ell}$.
+\end{lemma}
+\begin{proof}
+Counting spanning monomials and expanding $(16+1)^b$ gives
+\[
+ \dim U\le\sum_{j=0}^{\ell}\binom bj
+ \le 17^b/16^{b-\ell}
+ \le 2^{b/10+4\ell}\le 2^{\floor{b/4}},
+\]
+where $(17/16)^{10}<2$. For the distance the following induction works for
+any $b$ and $0\le\ell\le b$. A nonzero constant has full support.
+Otherwise some bit difference, obtained by subtracting
+the section at $0$ from the section at $1$, is nonzero. It has
+degree at most $\ell-1$ on $b-1$ bits. By induction on degree it is
+nonzero on at least $2^{(b-1)-(\ell-1)}$ assignments. At least one
+of each corresponding pair of values of the original function is
+nonzero.
+\end{proof}
+
+For the rest of this section let $b\ge512$, $1\le k\le b^2$ and
+\[
+ r=\floor{b/8},\quad \ell=\floor{b/32},\quad
+ d=2^{b-\ell},\quad h_b=d\,2^{-r}.
+\]
+Call a graph \emph{passing} over a field if it is regular through $r$
+for this choice of $U$.
+
+\begin{lemma}\label{lem:regular}
+The probability that the fully active random multipartite graph
+fails in some field is at most $\exp(-h_b/(16(b+1)))$.
+\end{lemma}
+\begin{proof}
+Apply Proposition~\ref{prop:prob} with $D=d/2=2^{b-\ell-1}$ and
+$\Lambda=2^{\floor{b/4}}$ from Lemma~\ref{lem:code}. Take $r_0=r$ and test
+$s\le r$. Thus $c_s\le1$ and all activity requirements hold.
+A union bound over at most $k4^k$ triples gives failure probability
+at most $k4^k\eta_r$.
+
+Here the rank potential costs $A^\Lambda$, while the exceptional
+primes cost at most a factor $1+4A^2$ per level. The number of
+rows suffices to absorb both. Using
+$4\cdot4^r(1+4A^2)A\le2^{5+2r+3bk}$ and
+$\ln 2\le1$, the natural logarithm of this bound is at most
+\[
+ P-D\gamma,\qquad
+ P=3k+(5+2r+3bk)r+bk\Lambda .
+\]
+We have $16b^4\le 2^r$, since $b\le16r$ and
+$16(16r)^4\le2^r$ for $r\ge64$ by induction using
+$(65/64)^4<2$. Since $3k+(5+2r+3bk)r\le16b^4$ and $bk\le b^3$,
+we have $P\le 2^{r+\floor{b/4}+1}$ and $16(b+1)\le 2^r$.
+It follows that
+\[
+ 16(b+1)P\le 2^{2r+\floor{b/4}+1}\le h_b,
+ \qquad D\gamma=h_b/(8(b+1)).
+\]
+Here $2r+\floor{b/4}+1\le b-\ell-r$. Hence
+$P-D\gamma\le -h_b/(16(b+1))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:block}]
+On a graph passing simultaneously over every field, apply
+Proposition~\ref{prop:pc} in the field of any proposed refutation.
+Lemma~\ref{lem:regular} bounds the probability of the complement.
+\end{proof}

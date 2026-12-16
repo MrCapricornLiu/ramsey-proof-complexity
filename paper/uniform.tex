@@ -1,0 +1,189 @@
+\section{All labelings and all fields}\label{sec:uniform}
+
+Fix the split of the coordinates. For each labeling we seek one
+restriction that works over every field. The failure bound for a
+single prescribed restriction is too weak to sum over $N!$ labelings.
+We amplify it by testing many restrictions. The key is that two
+tests may share vertices as long as they inspect disjoint sets of edges.
+
+\subsection{Packing independent tests}
+
+Call a choice of $k$ distinct prefixes a test. It passes over $\F$
+if its induced multipartite graph is regular through $r=\floor{b/8}$
+for the space of degree at most $\ell=\floor{b/32}$ over $\F$.
+Only the cross-edges between the specified subcubes are inspected.
+
+\begin{lemma}\label{lem:packing}
+For $k\ge2$ and a positive integer $B$ with $k^2 B\le 2^{m-b}$, there
+are $B^2$ tests whose inspected
+edge sets are pairwise disjoint.
+\end{lemma}
+\begin{proof}
+Index positions by $0,\ldots,k-1$ for this proof. Assign a distinct
+prefix to each pair $(i,h)$ with $0\le i<k$ and $0\le h<kB$.
+For instance, use the $(m-b)$-bit expansion of $ikB+h$.
+For $0\le u,v<B$ use at position $i$ the prefix of $(i,u+iv)$.
+We have $0\le u+iv\le k(B-1)<kB$. Equality of prefixes forces
+both the position indices and the second coordinates to agree.
+Two different integer lines agree at at most one position. Thus
+two tests can share a whole subcube of vertices, but no edge between
+distinct subcubes.
+\end{proof}
+
+\begin{proposition}\label{prop:uniform}
+Let $k=3m$, $512\le b\le m$, $k\le b^2$ and $k^2B\le 2^{m-b}$
+for a positive integer $B$. Let $\mathcal T$ be a finite family
+of bijections of the set of labeled graphs on $N$ vertices.
+Except with probability at most
+\begin{equation}\label{eq:uniform}
+ |\mathcal T|\exp\left(-\frac{B^2 h_b}{16(b+1)}\right),
+\end{equation}
+for each $\tau\in\mathcal T$ there is a test of $\tau(G)$ that
+passes over every field simultaneously. In particular all the bounds
+from Lemma~\ref{lem:lift} apply to
+every transformed instance whenever their numerical conditions hold.
+\end{proposition}
+\begin{proof}
+Fix $\tau\in\mathcal T$. Since $\tau(G)$ is uniform on labeled graphs
+and each test depends only on its inspected edges, the $B^2$ tests of
+Lemma~\ref{lem:packing} are mutually independent. By
+Lemma~\ref{lem:regular}, each fails in some field with probability at
+most $\exp(-h_b/(16(b+1)))$. Multiplying over the $B^2$ tests and
+taking a union bound over $\tau\in\mathcal T$ yields \eqref{eq:uniform}.
+\end{proof}
+
+\subsection{Proof of the Ramsey bound}
+
+To handle satisfiability, take a union bound over at most $N^k$
+injective $k$-tuples and the two values of the selector. For $m\ge2$,
+\begin{equation}\label{eq:first}
+ \Prb\bigl[G\text{ has a homogeneous }k\text{-set}\bigr]
+ \le 2 N^k\,2^{-\binom k2}=2^{1-3m(m-1)/2}\le 2^{-m}.
+\end{equation}
+Write $\cE_b(G)$ for the event that for every labeling there is
+a test with $b$ free bits passing over every field. Write $\mathcal U(G)$
+for the absence of a homogeneous set of size $k$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $m\ge 2^{23}$ set
+\[
+ b=\floor{m/8},\qquad B=2^{\floor{2m/3}},\qquad
+ t=\floor{m^2/2^{18}},\qquad z=2^{-24}.
+\]
+We have $b\ge m/9$, $k\le b^2$ and
+$k^2=9m^2\le 2^b$. For the last inequality, use $m\le16b$ and
+$16(16b)^4\le2^b$, the quartic estimate in Lemma~\ref{lem:regular}
+applied to $b$ itself. Since $2b+\floor{2m/3}\le m$, this gives
+$k^2B\le 2^{m-b}$.
+Take $\mathcal T$ to be all vertex permutations, acting by relabeling.
+We have $\log(N!)\le mN$ and $h_b\ge16(b+1)$.
+Here $2\floor{2m/3}\ge m+b+1$ and $2^b\ge m$,
+so $B^2\ge 2^{m+b+1}\ge mN+m$. Replacing the exponential
+factor in \eqref{eq:uniform} by $2^{-B^2}$ still gives
+$\Prb[\neg\cE_b(G)]\le 2^{-m}$.
+
+Since $\floor{b/8}\ge b/16$ and $\floor{b/32}+1>b/32$,
+we have $\Thres(b)>b^2/512\ge m^2/41472>3t+2$ and
+$t\ge m^2/2^{19}\ge\max\{2m+1,8zM\}$. Hence Lemma~\ref{lem:lift}
+gives the degree bound over every field and
+$2s\ge\exp(m^2/2^{44})$ over $\F_2$. Since $m^2/2^{45}\ge\ln 2$,
+this implies $s\ge\exp(m^2/2^{45})$.
+The existence of a homogeneous set is invariant under vertex
+permutations. We therefore add the bound in \eqref{eq:first}
+only once. On $\mathcal U(G)\cap\cE_b(G)$ the upper bounds in
+Section~\ref{sec:models} complete the proof.
+\end{proof}
+
+\subsection{Resilience and other clique sizes}\label{sec:scope}
+
+\begin{corollary}[Resilience under edge changes]\label{cor:edits}
+Fix $0<\varepsilon\le1$. With high probability over $G\sim G(N,1/2)$,
+the following holds for every graph $H$ obtained from $G$ by adding
+or deleting at most $N^{2-\varepsilon}$ edges in total and every
+labeling of $H$. If $\Psi_H$ is unsatisfiable, its minimum PC
+refutation degree is $\Omega_\varepsilon(m^2)$ over every field.
+Every refutation in $\Res$ or in the binary semantic affine system
+has $2^{\Omega_\varepsilon(m^2)}$ nodes.
+\end{corollary}
+
+\begin{proof}
+Put $L=\floor{N^{2-\varepsilon}}$. For each fixed set of at most
+$L$ unordered vertex pairs, toggling adjacency on those pairs is
+an involution on the set of graphs. Compose each such map with
+each vertex permutation to obtain a family $\mathcal T$ as in
+Proposition~\ref{prop:uniform}. We can encode the toggled pairs
+by a list of $L$ ordered pairs, padding with diagonal pairs.
+Thus
+\[
+ \log|\mathcal T|\le\log(N!)+2mL\le mN+2mL.
+\]
+Take $b=\floor{\varepsilon m/8}$ and $B=2^{m-2b}$. For sufficiently
+large $m$ we have $b\ge512$, $k\le b^2$ and $k^2\le 2^b$, so
+$k^2B\le2^{m-b}$. Since $h_b\ge16(b+1)$, the failure probability
+in \eqref{eq:uniform} is at most
+\[
+ 2^{mN+2mL-B^2}\le 2^{-m},
+ \qquad B^2=2^{2m-4b}\ge N^{2-\varepsilon/2}.
+\]
+Indeed, $mN+2mL+m=o(N^{2-\varepsilon/2})$ for fixed $\varepsilon$.
+Taking the union over the entire family allows the edits and the
+labeling to depend on $G$.
+
+For each resulting instance, use its passing test in
+Lemma~\ref{lem:lift}. Set $t=\floor{b^2/2048}$ and $z=t/(8M)$.
+For large $m$, $t\ge2m+1$, $0<z\le1/4$ and
+$3t+2<b^2/512<\Thres(b)$. The PC degree is at least
+$\Thres(b)=\Omega_\varepsilon(m^2)$, and the node count satisfies
+$2s\ge\exp(t^2/(16M))$. Since $t=\Theta_\varepsilon(m^2)$ and
+$M=3m^2+1$, this gives the asserted size bound.
+\end{proof}
+
+Note that the unsatisfiability assumption is necessary, since adding
+$\binom{k}{2}$ edges suffices to plant a $k$-clique.
+
+\paragraph{Other clique sizes.}
+The choice $k=3m$ simplifies the first-moment estimate, while the same
+asymptotic bounds hold for $k=\lceil\alpha m\rceil$ with any fixed
+$\alpha\ge2$. Indeed, counting unordered sets gives
+\[
+ \Prb[G\text{ has a homogeneous }k\text{-set}]
+ \le 2\binom{N}{2m}2^{-\binom{2m}{2}}
+ \le \frac{2^{m+1}}{(2m)!}=o(1).
+\]
+Set $M=km+1$ and take $b,B,t$ from the proof of Theorem~\ref{thm:main}.
+The restriction uses only distinct prefixes, and the packing and
+independence argument uses $k\le b^2$ and $k^2 B\le2^{m-b}$,
+both true for all sufficiently large $m$. The width is still $2m+1$.
+Take $z=2^{-23}/(\alpha+2)$ in \eqref{eq:parameters}. Then
+$8zM\le m^2/2^{20}\le t$, and the degree calculation is unchanged.
+The truth-table and point-indicator upper bounds apply with the
+new $M$. This proves the assertion with constants depending on
+$\alpha$.
+
+\section{Open problems}\label{sec:open}
+
+Our results determine the PC refutation degree and $\Res$ refutation
+size of random Ramsey formulas at edge density $1/2$ up to constant
+factors in the degree and exponent, and leave several natural questions
+open.
+
+\begin{enumerate}
+\item \emph{Deterministic Ramsey graphs.} For a given labeling,
+Lemma~\ref{lem:lift} requires only a single prefix test passing over
+all fields. Does a standard pseudorandomness condition on a graph
+guarantee such a test for every labeling, or can the lower bounds be
+extended to arbitrary Ramsey graphs? As the matching example in
+Section~\ref{sec:descent} indicates, any such criterion must control
+cancellation across blocks rather than merely ensuring extension of
+partial cliques.
+\item \emph{Sparser graphs and alternative encodings.} The edge density
+$1/2$ enters directly into Lemma~\ref{lem:round}, where the neighborhood
+of an active vertex is a half-sample matching Lemma~\ref{lem:retention}.
+Can one extend the rank-retention argument to random multipartite
+graphs with edge probability $p=o(1)$? Which other encodings of
+clique admit a similar argument?
+\item \emph{Cutting planes.} The transfer in Section~\ref{sec:affine}
+relies on the affine structure of falsifying sets over $\F_2$.
+Obtaining superpolynomial lower bounds for binary Ramsey formulas in
+cutting planes~\cite[Open Problem~1.5]{DEGJR} remains open.
+\end{enumerate}

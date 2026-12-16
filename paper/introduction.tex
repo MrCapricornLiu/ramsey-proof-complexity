@@ -1,0 +1,238 @@
+\section{Introduction}
+
+Choose a graph on $N=2^m$ vertices by tossing an independent fair
+coin for each possible edge. A first moment calculation shows that
+with high probability no $3m$ vertices form a clique or an independent
+set. How hard is it to certify this fact for the graph we drew?
+
+The binary Ramsey formula $\Psi_G$ of Lauria, Pudl\'ak, R\"odl and
+Thapen~\cite{LPRT} asks for such a homogeneous set by listing its
+vertices in binary and specifying its type with one bit. They proved
+an $N^{\Omega(\log N)}$ lower bound in ordinary resolution for every
+Ramsey graph in their setting. Mik\v{s}a and Nordstr\"om
+\cite[p.~37:40]{MN} proposed extending Ramsey lower bounds of this
+kind to polynomial calculus (PC). De Rezende, Engstr\"om, Ghannane,
+Janett and Riazanov~\cite[Open Problem~1.5]{DEGJR} asked for lower
+bounds in cutting planes or bounded-depth resolution over parities
+($\Res$), where a single equation can mix bits from all vertex names.
+
+We address the PC and parity questions for random graphs of edge
+density $1/2$. Our main contribution is a PC degree lower bound
+linear in the number of variables, valid simultaneously over all
+fields. For $\Res$ we obtain an exponential lower bound in the
+number of variables, with no restriction on depth or reuse of lines,
+via a self-contained adaptation of recent common-multiplier
+methods~\cite{Braun,Pang,AIR}.
+
+Put $k=3m$ and $M=km+1$. A labeling is a bijection from $\cube m$
+to the vertex set, used at every position. We count one node per
+occurrence of an input or a derived line in a directed acyclic
+graph (DAG). In the binary semantic affine system a line can be any
+parity clause implied by one input clause or by two earlier lines.
+See Section~\ref{sec:models} for the precise rules. Logarithms have
+base two unless written $\ln$. For a positive integer $b$ write
+\[
+       \Thres(b)=\floor{b/8}\bigl(\floor{b/32}+1\bigr).
+\]
+
+\begin{theorem}[Random Ramsey formulas]\label{thm:main}
+With high probability over $G\sim G(2^m,1/2)$, simultaneously for
+every labeling of $G$, the formula $\Psi_G$ is unsatisfiable,
+the minimum PC refutation degree is $\Theta(m^2)$ over every field,
+and the minimum size of a refutation in either $\Res$ or the binary
+semantic affine system is $2^{\Theta(m^2)}$.
+
+More precisely, let $m\ge 2^{23}$ and $b=\floor{m/8}$. With
+probability at least $1-2^{1-m}$, for every labeling the formula is
+unsatisfiable and the following bounds hold.
+\begin{enumerate}
+\item Over every field the minimum PC refutation degree lies in
+$[\Thres(b),M]$.
+\item The minimum number of nodes in a $\Res$ refutation lies in
+\[
+                \left[\exp(m^2/2^{45}),\,3\cdot 2^M-1\right].
+\]
+The same interval contains the minimum for binary semantic affine
+refutations.
+\end{enumerate}
+\end{theorem}
+
+The labeling, field and proof may all be chosen after seeing $G$.
+The node bound is $N^{\Theta(\log N)}$, quasipolynomial in the
+explicit input length since $\Psi_G$ has $\binom k2 N^2$ clauses of
+width at most $2m+1$. No attempt has been made to optimize the
+explicit constants.
+
+The lower bounds also tolerate changes to the graph itself.
+For any fixed $0<\varepsilon\le1$, an adversary who sees $G$ may
+add or delete up to $N^{2-\varepsilon}$ edges and then choose a
+labeling. With high probability, every unsatisfiable instance
+obtained this way still requires PC degree $\Omega_\varepsilon(m^2)$
+and $\Res$ size $2^{\Omega_\varepsilon(m^2)}$
+(Corollary~\ref{cor:edits}).
+
+\subsection{The graph-specific step}
+
+Pin the selector to the clique case and fix a different prefix
+of the binary name at each position. This leaves a choice of one
+$b$-bit label in each of $k$ disjoint parts. For any labeling
+and prefixes fixed in advance, the cross-edges are independent.
+Our main technical result concerns this simpler distribution,
+with $k$ now allowed to vary.
+
+\begin{theorem}[Binary multipartite clique]\label{thm:block}
+Let $b\ge512$, $1\le k\le b^2$, and let every part have $2^b$
+vertices labeled by $\cube b$. Include each cross-edge independently
+with probability $1/2$. Put $h_b=2^{b-\floor{b/32}-\floor{b/8}}$.
+The probability that the binary formula for a transversal clique
+(defined in Section~\ref{sec:models}) has a PC refutation of degree
+less than $\Thres(b)$
+over \emph{some} field is at most
+\[
+                           \exp\bigl(-h_b/(16(b+1))\bigr).
+\]
+\end{theorem}
+
+For $k\ge 3b$ the expected number of transversal cliques is
+$2^{bk-\binom{k}{2}}=o(1)$ as $b$ grows; in particular, when
+$3b\le k=O(b)$ the formula is typically unsatisfiable and the
+degree lower bound is linear in the number of bits.
+
+\subsection{Proof overview}
+
+\paragraph{What can cancel?}
+A degree bound on a single line of PC says little about how it was
+obtained. One may subtract two polynomials whose high-degree terms
+agree and then multiply the lower-degree result by more variables.
+For binary clique, even two input polynomials can involve the same
+two blocks of variables. A count of the blocks touched by a monomial
+can never exceed $k$.
+We need a bound of order $kb$ in the application.
+
+Set $r=\floor{b/8}$ and $\ell=\floor{b/32}$. Call a block heavy
+in a monomial if its degree in that block exceeds $\ell$.
+A monomial of degree less than $r(\ell+1)$ has fewer than $r$
+heavy blocks. We keep
+track of representations of PC lines as sums of functions, each
+vanishing on the cliques of a small set of parts and low in every
+block outside that set. Multiplying by one bit can enlarge a set by
+one part. The question is whether we can remove a part again when
+the product has small degree.
+
+Section~\ref{sec:descent} gives a test, called \emph{detection}, on
+partial cliques. For a distinguished part it asks whether a low-degree
+function is determined by its values on clique extensions, even
+modulo sums of functions low in other parts. The last qualification
+accounts for cancellation between blocks. Detection gives the required
+descent from $r$ parts to $r-1$ parts. Iterating it also shows that
+the space of admissible representations excludes the constant $1$.
+
+\paragraph{Why two rounds of exposure?}
+After exposing some vertices in the distinguished part, consider
+the space of low-degree functions still compatible with the
+observations. Detection follows when the image of this space modulo
+the allowed terms has dimension zero. Each newly exposed active
+vertex reveals a random half-sample of the other parts as its
+neighborhood. By gluing overlapping half-samples we obtain a rank
+estimate that applies even to a subspace chosen on the basis of
+previous observations.
+
+The first round runs over $\Q$. Once the remaining rank is zero,
+we freeze the test using only the rows read so far. Nonzero integer
+minors show that this test works in every characteristic outside a
+finite list. For each prime on the list we analyze the \emph{same}
+pool of unread rows, starting from the first-round history. We need
+only a conditional union bound over the list.
+Section~\ref{sec:random} gives the details.
+
+\paragraph{From a single test to all proofs.}
+Over $\F_2$ the same construction yields a space of functions stable
+under multiplication by bits up to a degree threshold.
+Section~\ref{sec:affine} adapts the common multiplier method to this
+space. A single multiplier works for all nodes of a putative short
+refutation, so each line is charged once regardless of how often it
+is reused. Section~\ref{sec:transfer} lifts the obstruction to the
+original variables. In Section~\ref{sec:uniform} we pack many prefix
+tests with pairwise disjoint sets of inspected edges. For each
+labeling, the probability that none works over all fields is small
+enough to take a union bound over all $N!$ labelings. Reducing the
+number of free bits in a test lets us pack more tests and include
+all allowed edits in the same union bound.
+
+\subsection{Related work}
+
+\paragraph{Polynomial calculus.}
+A common approach to PC lower bounds uses a linear map whose
+kernel contains the input polynomials, is stable under the allowed
+multiplications and excludes $1$~\cite{Raz,ARpc,MN}. Here the map is a quotient by the space of
+admissible representations. Descent is what makes its kernel stable
+after cancellations. The dependence on the field matters even for
+Boolean inputs, as illustrated by the degree separations of Buss
+et al.~\cite{BGIP}.
+
+Counting heavy blocks also occurs in the majority lifting argument of
+Alekseev et al.~\cite[Definition~4.7 and Lemma~4.8]{AGPRST}, where the
+threshold is half the bits in a block. The lifting argument of
+\cite[Lemmas~8.5--8.6]{AIR} uses a common monomial basis on two
+fibers to control the blocks on which coefficients can depend.
+For a random graph the admissible labels in a block depend on the
+partial clique in the other blocks. We prove the required cancellation
+property directly for these varying sets of labels.
+
+\paragraph{Parity proofs.}
+Raz and Tzameret~\cite{RT} studied disjunctions of integer linear
+equations. Our equations are over $\F_2$ as in~\cite{IS}.
+Efremenko, Garl\'ik and Itsykson~\cite{EGI} proved exponential lower
+bounds for regular $\Res$. Bhattacharya, Chattopadhyay and
+Dvo\v{r}\'ak~\cite{BCD} exhibited formulas hard for this restricted
+system that have short proofs in ordinary resolution. Alekseev and
+Itsykson~\cite{AI} developed lifting methods for regular and
+bounded-depth $\Res$. Braun~\cite{Braun} proved an exponential lower
+bound for unrestricted $\Res$ on the bit pigeonhole principle.
+
+\paragraph{Clique.}
+Beame, Impagliazzo and Sabharwal~\cite{BIS} studied the resolution
+complexity of independent set and vertex cover on random graphs.
+Atserias et al.~\cite{AB} and Pang~\cite{PangClique} proved
+average-case bounds for clique in regular and general resolution,
+respectively, in different parameter ranges.
+Dantchev, Galesi, Ghani and Martin~\cite[Section~4]{DGGM} studied
+binary multipartite clique in $\mathrm{Res}(s)$, whose lines are
+disjunctions of terms of width at most $s$. A parity equation on
+more than $s$ bits cannot be written as such a line, since any
+satisfiable term leaves a participating bit free. At density $1/2$,
+de Rezende, Potechin and Risse~\cite[Theorem~3.1]{DPR} obtain a
+Sherali--Adams coefficient size bound $n^{\Omega(\log n)}$ for
+multipartite clique with part size $n$ and $k\le n^{1/66}$, by
+setting $D=2\log n$. They use vertex variables and their complements
+and explicitly discuss adapting the method to the binary encoding
+\cite[Section~2.3]{DPR}. Their real-valued pseudo-measure allows a
+small error on monomial multiples of the axioms. Our argument needs
+exact closure under the dynamic rules of polynomial calculus,
+including over fields of positive characteristic. For parity proofs
+the length--depth tradeoff for binary clique in
+\cite[Theorem~5.1]{DEGJRlong} assumes $p\ge 1-n^{-\gamma}$ for
+constant $\gamma>0$. The density $1/2$ lies outside that range for
+large $n$.
+
+\paragraph{Repeated supports.}
+The expansion criterion in~\cite[Theorem~3.1]{Conneryd} requires a
+degree parameter $D$ at least the maximum clause width and an integer
+$s\ge1$ such that each set $\mathcal C$ of $s$ to $2s$ clauses uses more than
+$D+|\mathcal C|$ variables. On an unsatisfiable $\Psi_G$, for $s\le M$ we
+can take $s$ of the $N^2$ clauses on just one pair of positions.
+They use at most $2m+1$ variables. If $s>M$, either all $M$
+variables are insufficient or $s$ exceeds the clause count, violating
+the required satisfiability of subformulas with fewer than $s$ clauses.
+Our test works directly with the repeated supports of the binary
+clauses.
+
+\paragraph{Further consequences and connections.}
+In Appendix~\ref{sec:comparisons} we record several consequences of
+our algebraic obstruction and its relation to other proof measures:
+the degree bound implies an exponential monomial-size lower bound in
+both PC and polynomial calculus resolution (PCR) via~\cite{IPS,MN},
+as well as asymptotic $\Res$ and $\mathrm{Res}(\mathrm{PC}_1/\F_p)$
+bounds via~\cite{Pang,ISearly} and an alternative derivation from the
+rank criterion of~\cite{AIR}. We also show how a matching lower bound
+for \emph{tree-like} parity proofs can be extracted from~\cite{DEGR}.

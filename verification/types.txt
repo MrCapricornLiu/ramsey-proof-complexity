@@ -1,0 +1,11 @@
+BinaryRamsey.finite_bound	BinaryRamsey.FiniteGoal	Ramsey.Solution	Ramsey.Challenge
+BinaryRamsey.ramsey_dag	BinaryRamsey.Goal	Ramsey.Solution	Ramsey.Challenge
+Ramsey.Scale.upper_solution	Ramsey.Scale.UpperGoal	Ramsey.Scale.Upper	Ramsey.Scale.Challenge
+Ramsey.Scale.degree_solution	Ramsey.Scale.DegreeGoal	Ramsey.Scale.Upper	Ramsey.Scale.Challenge
+Ramsey.Scale.prefix_solution	Ramsey.Scale.PrefixGoal	Ramsey.Scale.Upper	Ramsey.Scale.Challenge
+BinaryRamsey.Paper.finite	BinaryRamsey.Paper.FiniteGoal	Ramsey.Paper.Results	Ramsey.Paper.Statement
+BinaryRamsey.Paper.asymptotic	BinaryRamsey.Paper.LimitGoal	Ramsey.Paper.Results	Ramsey.Paper.Statement
+Ramsey.CNF.upper	Ramsey.CNF.UpperGoal	Ramsey.Paper.ClauseBounds	Ramsey.Paper.Clauses
+Ramsey.CNF.affine	Ramsey.CNF.AffineGoal	Ramsey.Paper.ClauseBounds	Ramsey.Paper.Clauses
+9 theorem types are exactly the named closed propositions.
+Rejected a leading hypothesis and a changed proposition in all 9 pairs.

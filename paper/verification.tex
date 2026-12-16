@@ -1,0 +1,84 @@
+\section{Formal statements and scope}\label{sec:verification}
+
+The accompanying Lean~4 supplement links the statements in this paper
+to their formalized proofs in \path{formal/} and \path{resilience/}
+(starting at \path{verification/INDEX.md}). The mathematical proofs
+in the paper are self-contained and do not rely on the software.
+
+\paragraph{Quantifiers.}
+The proposition \path{BinaryRamsey.Paper.FiniteGoal}
+is defined in the file \texttt{Ramsey/Paper/Statement.lean}.
+It fixes the coordinate split before taking a uniform average
+over simple graphs.
+The failure event is the existence of a vertex permutation for
+which the asserted bounds or the common restriction fail.
+In \texttt{event}, each cost interval includes a witness to the
+least element. For proof length the set consists of achievable node counts; for
+polynomial calculus it consists of degree bounds $d$ admitting a
+refutation of degree at most $d$. Fields are quantified in Lean's
+first universe (which entails no loss of generality, since any
+refutation uses finitely many coefficients and the upper bound uses
+only the prime subfield).
+
+\paragraph{Models.}
+\path{BinaryRamsey.Refutation} has the two rules of
+Section~\ref{sec:models}, with indices in topological order.
+\path{Ramsey.Parity.Refutation} uses triple-sum closure and
+containment of falsifying sets. The flat and polynomial models
+allow both orders of each pair of distinct positions. Reversing both
+positions and labels gives the same input. These models represent
+the graph by a Boolean array $g$. The bit for an edge $uv$ is
+$g(u,v)\oplus g(v,u)$, so the diagonal gives no loops.
+The main event requires a representative to exist and the bounds
+to hold for all representatives. In the multipartite sample, too,
+an edge is present when the two directed bits differ. Under the
+uniform product law each such exclusive-or is fair, and distinct
+unordered pairs use disjoint bits. The formal exposure argument can
+therefore condition on the opposite directed bits and resample
+outgoing rows.
+
+\paragraph{Proofs to inspect.}
+The two main entry points for the finite results are
+\path{BinaryRamsey.Paper.finite} for Theorem~\ref{thm:main} and
+\path{Ramsey.Scale.degree_solution} for Theorem~\ref{thm:block}.
+The former also gives a single prefix test per labeling that works
+over every field. The limiting assertion is
+\path{BinaryRamsey.Paper.asymptotic}. For the general CNF bounds
+see \path{Ramsey.CNF.upper} and \path{Ramsey.CNF.affine}.
+
+In Lemma~\ref{lem:descent}, \path{Ramsey.descend} proves the
+inclusion $\cI_{q+1}\cap\cW_q\subseteq\cI_q$ and
+\path{Ramsey.Palette.full_of_descent} gives the converse test
+for $J=S\bs\{i\}$. The exposure argument uses \path{Ramsey.Scale.retention},
+\path{Ramsey.Scale.round} and \path{Ramsey.Scale.conditional}.
+The single-round estimate is implemented in continuation form.
+Given the rows fixed so far, it bounds the cost of a failed test
+plus the risk of any specified continuation after success.
+The final packing step uses \path{Ramsey.Scale.prefix_solution}.
+
+\paragraph{Edge changes.}
+For Corollary~\ref{cor:edits}, the theorem
+\path{BinaryRamsey.Paper.resilience} proves the finite statement
+in \path{resilience/EditGoal.lean}. Edits are counted by the size of
+the symmetric difference of the two sets of unordered edges.
+For $m\ge 2^{81}/\varepsilon^2$, put $\delta=\varepsilon^2/256$.
+Except with probability at most $2^{-m}$, all the indicated
+refutations satisfy
+\[
+ D_{\rm PC}\ge \frac{\delta m^2}{512},\qquad
+ 2s\ge\exp\left(\frac{(\delta/4096)^2}{64}\,m^2\right).
+\]
+Here $D_{\rm PC}$ denotes the degree of any PC refutation and $s$
+the node count of any refutation in either parity system (whenever
+such a refutation exists).
+
+\paragraph{Scope.}
+The formalization works with finite uniform averages, using finite
+marks to represent rational activity probabilities, and occasionally
+uses slightly different intermediate estimates (for instance, in
+Lemma~\ref{lem:retention} it retains a nonnegative error term even
+for coordinates outside $J$). The finite Ramsey formalization fixes
+$k=3m$; the variant for general $k=\lceil\alpha m\rceil$ in
+Section~\ref{sec:scope}, the asymptotic notation, the examples, and
+the comparisons in Appendix~\ref{sec:comparisons} are not part of the
+formalized development.

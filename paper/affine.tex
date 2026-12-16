@@ -1,0 +1,188 @@
+\section{A common multiplier for parity proofs}\label{sec:affine}
+
+We adapt the common multiplier method of Braun~\cite{Braun}
+and Pang~\cite[Sections~3--6]{Pang}, using the rank viewpoint
+of Alekseev et al.~\cite[Section~4]{AIR}. In particular the
+contraction below is a binary version of the approximation
+gain in~\cite[Lemma~4.2]{Pang}. We give the argument for affine
+falsifying sets. The hypothesis will come directly from the block
+filtration.
+
+Work in $\F_2^\Omega$, where $\Omega=\cube M$, and let $V_j$ be the
+span of squarefree monomials of degree at most $j$ in the $M$ bits.
+Then $V_i V_j\subseteq V_{i+j}$. Say that a subspace $I$ is
+\emph{stable through $D$} if, whenever $f\in I\cap V_j$ and $j<D$,
+multiplication by any one bit keeps $f$ in $I$. Expanding a multiplier
+into monomials and multiplying one bit at a time gives
+\begin{equation}\label{eq:absorb}
+ f\in I\cap V_j,\quad h\in V_d,\quad j+d\le D
+ \quad\Longrightarrow\quad fh\in I .
+\end{equation}
+
+Here and below products of functions are pointwise.
+Recall that $\rk(R,I)$ denotes the dimension of the image of $R$
+modulo $I$.
+
+\begin{theorem}[Affine size bound]\label{thm:affine}
+Consider a CNF on $M$ bits of width at most $t$, where $t$ is a positive
+integer. Let $I$ be a subspace of $\F_2^\Omega$ that is stable through
+$3t+2$ and contains every clause falsity indicator. Suppose $1\notin I$.
+If $0<z\le 1/4$ and $8zM\le t$, every binary semantic affine
+refutation with $s$ nodes satisfies
+\[
+                   2s\ge \exp(zt/2).
+\]
+\end{theorem}
+
+\subsection{Approximating the falsifying set of one line}
+
+Fix $I,t,z$ as in Theorem~\ref{thm:affine}, with $t$ a positive
+integer. Given a flat $L$, let $\mathcal A_L\subseteq V_1$ be the space of
+affine forms vanishing on $L$. Its common zero set is exactly $L$,
+including for the empty flat. For now write $\mathcal A'=\mathcal A_L$.
+A product $P$ of factors $1+q$ with $q\in \mathcal A'$ equals one on $L$.
+If $P$ also equals one at some point outside $L$, then $Pg$ is
+one there for some $g\in \mathcal A'$. To control all these errors, set
+\[
+ Z_g(P)=\{f:Pgf\in I\},\qquad
+ Z(P)=\bigcap_{g\in \mathcal A'} Z_g(P),\qquad
+ c_P(j)=\rk(V_j,Z(P)).
+\]
+A multiplier in $Z(P)$ sends every error witness into $I$.
+
+\begin{lemma}[Binary rank inequality]\label{lem:pair}
+Let $P$ have fewer than $t$ factors as above. For any subspace
+$R\subseteq V_{t-1}$ and uniform $q\in \mathcal A'$,
+\[
+                   2\E_q\rk(qR,Z(P))\ \ge\ \rk(R,Z(P)).
+\]
+\end{lemma}
+\begin{proof}
+For one $g\in \mathcal A'$ we have
+\[
+ \rk(R,Z_g(P))\le
+ \rk(qR,Z_g(P))+\rk((q+g)R,Z_g(P)).
+\]
+Indeed, if $P g q f$ and $P g(q+g)f$ belong to $I$, so does their
+sum $Pgf$, since $g^2=g$. The direct-sum rank bound gives the
+inequality. The two terms on the right have equal mean.
+
+To combine the constraints list the elements of $\mathcal A'$ in any order
+$g_1,\ldots,g_h$. Set $R_0=R$ and $R_i=R_{i-1}\cap Z_{g_i}(P)$.
+The sum of $\rk(R_{i-1},Z_{g_i}(P))$ over $i$ is $\rk(R,Z(P))$.
+For fixed $q$, the corresponding chain starting at $qR$ satisfies
+\[
+          qR_{i-1}\subseteq qR\cap\bigcap_{j<i} Z_{g_j}(P).
+\]
+Indeed each previous condition
+$Pg_j f\in I$ on $f\in R_{i-1}$ persists after multiplication by
+$q$ by \eqref{eq:absorb}, with degree at most $2t$ after multiplication.
+Thus the sum of $\rk(qR_{i-1},Z_{g_i}(P))$ is at most
+$\rk(qR,Z(P))$. Apply the one-constraint estimate to the spaces
+$R_{i-1}$ and average.
+\end{proof}
+
+\begin{lemma}\label{lem:contraction}
+Let $P$ have fewer than $t$ factors as above. For $P'=P(1+q)$
+with $q$ uniform in $\mathcal A'$,
+\[
+ \E_q c_{P'}(j)\le c_P(j)-\tfrac12 c_P(j-1)
+ \qquad (1\le j\le t).
+\]
+For $j=0$ the cost cannot increase.
+\end{lemma}
+\begin{proof}
+On $V_j$, the new kernel contains the old one by \eqref{eq:absorb}
+applied to $Pgf$ and $1+q$, with degree budget at most $2t+1$.
+It also contains $qV_{j-1}$ for $j\ge1$ because $q(1+q)=0$.
+Hence the gain in kernel dimension is at least
+$\rk(qV_{j-1},Z(P))$. Apply Lemma~\ref{lem:pair}.
+\end{proof}
+
+\subsection{One multiplier for the whole DAG}
+
+To combine costs at different degrees, put
+\[
+ \Phi_I=\sum_{j=0}^t z^j\rk(V_j,I),\qquad
+ C(P)=\sum_{j=0}^t z^j c_P(j).
+\]
+We have $\Phi_I\ge1$ since $1\notin I$. For the empty product,
+$I\cap V_j\subseteq Z(1)$ when $j\le t$ by \eqref{eq:absorb}, so
+$C(1)\le \Phi_I$. For $P$ with fewer than $t$ factors, the $j=0$ term
+cannot increase. Applying Lemma~\ref{lem:contraction} to the remaining
+terms gives
+\begin{align*}
+ \E_q C(P') &\le c_P(0)+\sum_{j=1}^t z^j
+                 \bigl(c_P(j)-\tfrac12 c_P(j-1)\bigr)\\
+ &= C(P)-\tfrac z2\sum_{j=0}^{t-1}z^j c_P(j)\\
+ &= (1-z/2)C(P)+(z/2)z^t c_P(t).
+\end{align*}
+Thus at every step we may choose $q$ with
+$C(P')\le(1-z/2)C(P)+(z/2)z^t\dim V_t$.
+We bound the last term, which comes from truncating the shifted sum.
+Since $2z\le1$,
+\[
+ (2z)^t\dim V_t\le\sum_{i=0}^{\min(t,M)}\binom Mi(2z)^i
+ \le (1+2z)^M\le\exp(t/4).
+\]
+Consequently $z^t\dim V_t\le\exp(-t/4)$, using $\ln 2\ge1/2$.
+Iteration for $t$ steps and $zt/2\le t/8$ yield a product with
+\begin{equation}\label{eq:cost}
+ C(P)\le(1-z/2)^t\Phi_I+z^t\dim V_t\le2\exp(-zt/2)\Phi_I .
+\end{equation}
+
+\begin{lemma}[Common multiplier]\label{lem:common}
+Let $L$ range over a list of $s$ flats, with repetitions distinguished.
+If $2s<\exp(zt/2)$, one can choose for each $L$ a product $P_L$
+of $t$ factors $1+q$ with $q\in \mathcal A_L$, and a single function
+$f\in V_t\bs I$ satisfying
+\begin{equation}\label{eq:mult}
+              fP_Lg\in I\qquad\text{for every $L$ and every $g\in \mathcal A_L$}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:cost} separately to each flat. The sum of costs is
+strictly less than $\Phi_I$. For some $j\le t$ the sum of the ranks
+$c_{P_L}(j)$ is therefore less than $\rk(V_j,I)$. By the direct-sum
+rank bound, $V_j\cap\bigcap_L Z(P_L)$ cannot be contained in $I$.
+Take $f$ in this intersection outside $I$.
+\end{proof}
+
+\subsection{Simulating the inferences}
+
+\begin{proof}[Proof of Theorem~\ref{thm:affine}]
+Suppose $2s<\exp(zt/2)$. Apply Lemma~\ref{lem:common} to the
+sequence of flats in the refutation.
+We prove $fP_L\in I$ for every line in topological order.
+We use a cancellation observation. Let $Q=\prod_{j=1}^{a}(1+g_j)$
+with $g_j\in V_1$ for every $j$. If $h\in V_d$, $d+a\le 3t+2$,
+$hQ\in I$ and every $hg_j\in I$, then $h\in I$. Indeed, for $a>0$
+we have $hg_a\in I\cap V_{d+1}$ and
+$\prod_{j<a}(1+g_j)\in V_{a-1}$. By \eqref{eq:absorb} their product
+lies in $I$. Subtract it from $hQ$ to remove the last factor and
+repeat.
+
+Write $h=fP_L\in V_{2t}$. For an initial line, choose a clause
+falsified everywhere on $L$. Its falsity indicator is a product
+$Q$ of at most $t$ factors $1+g$ with $g\in \mathcal A_L$, namely the truth
+indicators $g$ of the literals. By assumption $Q\in I$ and hence
+$hQ\in I$. Apply the cancellation observation using \eqref{eq:mult}.
+
+Suppose $L\subseteq X_1\cup X_2$ and take $u\in \mathcal A_{X_1}$
+and $v\in \mathcal A_{X_2}$. The image of $L$ under $(u,v)$ avoids $(1,1)$.
+If neither form vanishes on all of $L$, the image contains $(1,0)$
+and $(0,1)$. It then excludes $(0,0)$ by closure under triple sums.
+Thus one of $u,v,1+u+v$ is in $\mathcal A_L$, including when $L$ is empty.
+In every case $huv\in I$ by \eqref{eq:mult} and \eqref{eq:absorb},
+using $u(1+u+v)=uv$ in the third case.
+
+By induction $fP_{X_2}\in I$, so
+$huP_{X_2}=(fP_{X_2})P_Lu\in I$ by \eqref{eq:absorb}.
+Cancel the factors of $P_{X_2}$ using $huv\in I$ to get $hu\in I$.
+This holds for every $u\in \mathcal A_{X_1}$. By induction
+$fP_{X_1}\in I$, so multiplying by $P_L$ gives $hP_{X_1}\in I$
+by \eqref{eq:absorb}. Canceling the factors of $P_{X_1}$ yields $h\in I$;
+every product in these steps has degree at most $3t+1$.
+At any occurrence of $\Omega$ the only vanishing form is zero, so
+$P_\Omega=1$, yielding $f\in I$ and contradicting the choice of $f$.
+\end{proof}

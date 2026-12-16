@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Ramsey.Paper.Reference",
+  "solution_module": "Ramsey.Paper.Negative",
+  "theorem_names": [
+    "BinaryRamsey.Paper.finite"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

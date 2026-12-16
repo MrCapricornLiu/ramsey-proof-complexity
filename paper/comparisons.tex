@@ -1,0 +1,161 @@
+\section{Consequences and comparisons}\label{sec:comparisons}
+
+We return to the parameters $k=3m$ and $b=\floor{m/8}$.
+The following arguments distinguish the consequences of the degree
+bound from the parts of the proof specific to random graphs.
+
+\subsection{Monomial size in polynomial calculus}
+
+The size--degree relation of Impagliazzo, Pudl\'ak and
+Sgall~\cite{IPS} (see also~\cite[Theorem~2.3]{MN}) applies to
+the clause polynomials in our $M$ variables. The input degree is
+at most $2m+1$. Theorem~\ref{thm:main} therefore yields a lower
+bound on size of
+\[
+ \exp\bigl(\Omega((\Thres(b)-2m-1)^2/M)\bigr)=2^{\Omega(m^2)}.
+\]
+Here size counts monomials in each expanded line after collecting
+terms (with repetitions across lines), rather than the number of
+lines.
+
+This distinction matters even for inputs. A collision clause
+at two all-zero names expands to $2^{2m}$ monomials in PC.
+Polynomial calculus resolution (PCR) adds a formal variable
+$\bar x$ for each complement and the equation $x+\bar x-1=0$,
+so each clause is a single monomial. Substituting $\bar x=1-x$
+converts any PCR refutation into a PC refutation without raising
+degree. Complement axioms go to zero, the Boolean axiom for
+$\bar x$ goes to $x^2-x$, and multiplication by $1-x$ can be
+simulated by multiplication by $x$ followed by subtraction.
+A nonzero polynomial multiplied by the formal variable $\bar x$
+gains one degree before substitution, so the intermediate line fits
+the original degree budget. Zero lines can be omitted.
+Thus the same degree lower bound holds in PCR, and applying the
+size--degree relation directly to PCR~\cite[Theorem~2.3]{MN} yields
+the same exponential lower bound on monomial size.
+
+\subsection{The degree--size transfer for parity proofs}
+
+Pang's degree--size relation~\cite[Theorem~1.1]{Pang} applies to
+syntactic resolution over polynomial equations. To use the degree
+bound from Theorem~\ref{thm:main}, set $D=\Thres(b)-1$, take
+$p=2$ and $r=1$ in that theorem, and use $D\ge\max\{32,8(2m+1)\}$
+for sufficiently large $m$. The associated polynomial system has
+exactly our clause polynomials and Boolean axioms. This gives
+$\ln s\ge D^2/(2048M)$ for size $s$ in that syntactic system.
+Here the rules are those of~\cite{Pang}, including syntactic
+weakening.
+
+For binary semantic affine refutations, the same asymptotic lower
+bound follows after a simulation. If a node has empty falsifying set, discard it.
+A remaining derived node still has a nonempty predecessor, which can be repeated if it
+is the sole survivor. This preserves the required containments.
+Describe each remaining flat by at most $M$ independent equations. The simulation of
+Itsykson and Sokolov~\cite[Propositions~6.2--6.3]{ISearly}
+recalled in Section~\ref{sec:models} then uses at most three nodes
+per semantic node and width at most $M+1$. Semantic weakening of
+such lines can be simulated syntactically at polynomial cost in $M$
+per step~\cite[footnote~1]{Pang}. Indeed each equality required
+by containment of two nonempty flats is a linear consequence of
+at most $M$ defining equations, as witnessed by row elimination.
+The description of a premise enlarged by one pivot still has
+width at most $M+1$. For parity resolution, add the
+complementary pivot equations, delete the resulting false constant
+and contract duplicates. Thus a semantic refutation with $S$ nodes
+gives a syntactic one of size $s\le M^{O(1)}S$, so
+$\ln S=\Omega(m^2)$ as well.
+
+For any fixed prime $p$, the same degree bound over $\F_p$ also
+gives $\ln s=\Omega_p(m^2)$ for the syntactic system
+$\mathrm{Res}(\mathrm{PC}_1/\F_p)$ of~\cite{Pang}.
+Indeed, for large $m$ we have
+$D\ge\max\{32(p-1)^2,8(2m+1)\}$ and the lower bound in that
+theorem is
+\[
+ \frac{D}{32p^2}\left(\frac{D}{16M}\right)^{p-1}.
+\]
+Since $D=\Theta(M)$, the claimed exponent follows. (The semantic
+simulation above uses characteristic two.)
+
+\subsection{Tree-like proofs}\label{sec:trees}
+For tree-like (as opposed to DAG-like) parity proofs, a bound of the
+same order follows from de Rezende, Engstr\"om, Ghannane and
+Risse~\cite[Theorem~4.1]{DEGR}. We give the parameter choice and explain how to include every labeling.
+Take $n=2^b$ with
+$b=\floor{m/8}$ and fix $k$ disjoint sets of $n$ actual vertices
+before sampling $G$. Index each set by $\cube b$. Pin the selector
+to the clique case and pull back the falsifying sets of all parity
+clauses along \emph{all} injections of these sets into the names,
+separately at each position. Each nonempty affine subspace of
+$\F_2^{km}$ has a description by at most $km$ equations. Thus the
+family of sets of tuples so obtained is fixed in advance and has
+size at most
+\[
+                 N^{kn}(1+2^{km(km+1)})\le\exp(n^{3/2})
+\]
+for large $m$, since the logarithm on the left is
+$O(m^2 n+m^4)=o(n^{3/2})$. Because $kb$ is eventually strictly
+increasing in $m$, these families define a sequence indexed by the
+number of bits.
+
+Each original labeling induces such injections. The pullbacks
+preserve semantic inferences. Replace weakened leaves by the
+original clauses and discard empty falsifying sets, bypassing any
+node with just one surviving premise by that stronger premise.
+Every remaining leaf is a missing-edge clause of the binary
+multipartite formula. With $D=2b$ and $\varepsilon=1/2$ in their
+theorem we have $n^{-2/D}=1/2$ and eventually $k<n^{1/122}$.
+It follows that these trees have $n^{\Omega(D)}=2^{\Omega(m^2)}$
+nodes with high probability.
+
+\subsection{An alternative rank calculation}
+
+Alekseev et al.~\cite[Theorem~2.3]{AIR} turn a semantic $\Res$
+refutation into a semantic $\Sigma\Pi\Sigma$-PC refutation over
+$\F_2$ with at most one distinct nonzero product term per original
+line. For inputs of maximum degree $d_0$ on $n'$ bits, their
+Theorem~4.4 takes integers $1\le a,c\le n'$ with
+$B_0=3(a+\max\{d_0,c\})\le n'$ and a degree-$B_0$
+pseudo-reduction operator. It bounds the product count below by
+the rank of the operator through degree $a$ divided by
+$2\binom{n'-c}{a}$. We take $t=\floor{m^2/2^{18}}$ as in Section~\ref{sec:uniform}
+and use $a=c=t$.
+
+Restrict a binary semantic affine refutation of size $s$ using a passing test. Pullbacks of flats are
+flats. Discard empty pullbacks, bypass a node with just one surviving
+premise, and replace each surviving initial line by the actual
+nonedge clause implying it. Each replacement enlarges a falsifying set,
+so all subsequent containments still hold. This gives a semantic
+parity refutation on $n'=kb$ free bits of size at most $s$.
+
+Here $d_0\le 2b\le t$, so $B_0=6t$.
+Put $r=\floor{b/8}$ and $\ell=\floor{b/32}$. Over $\F_2$ use
+the quotient map modulo $\cI_{r-1}$ on multilinear
+polynomials of degree at most $6t$.
+We have $6t<m^2/41472<\Thres(b)\le n'$.
+This is a pseudo-reduction operator in the sense of
+\cite[Definition~4.1]{AIR}. It kills the nonedge inputs, and
+multiplying an element of the kernel by a bit gives an element of
+$\cI_r$. If the multilinear product still has degree at most $6t$,
+descent puts it back in $\cI_{r-1}$. Repeated descent gives
+$\cW_0\cap\cI_{r-1}=0$.
+
+A uniformly chosen $t$-set of free bits has more than $\ell$ bits
+in some block with probability at most
+\[
+ k\binom{b}{\ell+1}(t/n')^{\ell+1}
+ \le 3m(96t/n')^{\ell+1}<1/2,
+\]
+since $t/n'\le 3/2^{18}$ and $\ell+1>m/288$.
+The other squarefree monomials of degree $t$ belong to $\cW_0$,
+so the rank through degree $t$ is at least $\binom{n'}t/2$.
+Theorems~2.3 and~4.4 of~\cite{AIR}, with both parameters equal to
+$t$ and input degree at most $2b$, therefore give
+\[
+ s\ge \frac{\binom{n'}t}{4\binom{n'-t}t}
+   \ge \tfrac14\exp(t^2/n')
+   \ge \exp(m^2/2^{45}).
+\]
+The middle estimate follows by bounding each factor of the ratio
+below by $(1-t/n')^{-1}$. The last uses $t\ge m^2/2^{19}$,
+$n'\le m^2$ and $m\ge 2^{23}$.

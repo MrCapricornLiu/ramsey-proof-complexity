@@ -1,0 +1,130 @@
+\section{Formulas and proofs}\label{sec:models}
+
+\paragraph{Ramsey and clique.}
+Write $[k]=\{1,\ldots,k\}$. Fix a simple graph $G$ labeled by $\cube m$
+and identify each vertex with its name. The CNF $\Psi_G$ has $k=3m$
+blocks $x_1,\ldots,x_k$ of $m$ bits and a selector $y$. In a block of
+variables $x_i$ write $B_i(u)$ for the clause $\bigvee_j(x_{ij}\ne u_j)$.
+For each pair of positions $i<j$, the Ramsey formula
+of~\cite[Section 1]{LPRT} contains the clauses
+\[
+\begin{array}{ll}
+ B_i(u)\vee B_j(u) & u\in\cube m,\\
+ y\vee B_i(u)\vee B_j(v) & u\ne v,\quad uv\in E(G),\\
+ \neg y\vee B_i(u)\vee B_j(v) & u\ne v,\quad uv\notin E(G).
+\end{array}
+\]
+In the last two lines we include all \emph{ordered} pairs $(u,v)$
+with $u\ne v$, giving $N^2$ clauses per pair of positions
+(including $N$ collision clauses).\footnote{This follows the clause
+schemas in~\cite[Section~1.2]{LPRT} and differs from the summary total
+printed on p.~257 of that article.}
+
+Given an assignment, the only clause for $i<j$ that can be false
+is the one indexed by $(x_i,x_j)$. This happens exactly when the
+two vertices coincide or their adjacency disagrees with $y$.
+Thus $\Psi_G$ asserts that the $k$ positions contain distinct vertices
+and that every pair is adjacent if $y=1$, nonadjacent if $y=0$.
+Fixing $y=1$ gives the binary clique formula $\clq(G,k)$.
+
+The multipartite version $\bclq(H)$ allows $k$ to vary. It has $k$
+blocks of $b$ bits each and no selector. The vertex set in part $i$
+is a copy of $X=\cube b$.
+For every missing cross-edge $(i,u)(j,v)$, $i<j$, include
+$B_i(u)\vee B_j(v)$. Labels in different parts may agree.
+A satisfying assignment is a transversal clique, one vertex per part.
+
+\paragraph{Polynomial calculus.}
+Over a field $\F$ the falsity polynomial of a clause is the product
+of the falsity indicators of its literals. A positive literal $x$
+contributes $1-x$ and a negative one contributes $x$. In particular,
+$B_i(u)$ contributes
+\[
+ \chi_{i,u}=\prod_{h:u_h=1}x_{ih}\prod_{h:u_h=0}(1-x_{ih}).
+\]
+Polynomial calculus~\cite{CEI} starts from these clause polynomials
+and the Boolean axioms $x^2-x$. Its inference rules are taking a
+linear combination of previously derived polynomials and multiplying
+a previously derived polynomial by a single variable. A refutation
+derives $1$, and its degree is the maximum total degree of any line
+after collecting terms. Low-degree lines obtained by cancellation
+remain available for further multiplication. To obtain degree lower
+bounds we evaluate arbitrary (not necessarily multilinear) derived
+polynomials as functions on the Boolean cube.
+
+\paragraph{Parity and affine proofs.}
+In resolution over parities~\cite{IS}, we use the presentation
+of~\cite[Section 2.1]{GOR}. Lines are finite sets of equations
+over $\F_2$, read as disjunctions. Duplicate equations have no effect.
+One may infer $A\vee B$ from $A\vee(f=0)$ and
+$B\vee(f=1)$ for any linear form $f$, or infer any line implied by a
+single previous line. We begin with the input clauses and derive the empty disjunction
+(allowing empty sums in equations, with semantic implication tested
+over the entire Boolean cube).
+
+We work with the following semantic model, using \emph{falsifying}
+sets throughout. A flat in $\Omega=\cube M$ is an affine subspace over
+$\F_2$ or the empty set. These are precisely the falsifying sets of
+linear clauses, since falsifying an equation fixes its opposite value.
+A flat is closed under $x+y+z$ for any three of its points.
+Conversely, translating a nonempty set with this closure property by
+one of its points gives a vector subspace.
+
+\begin{definition}\label{def:affine}
+A binary semantic affine refutation is a sequence of flats in which
+each flat $L$ is either contained in the falsifying set of an input
+clause or satisfies $L\subseteq X_1\cup X_2$ for two (not necessarily
+distinct) earlier flats $X_1,X_2$, and some line equals $\Omega$.
+Its size is the number of entries in the sequence.
+\end{definition}
+
+A larger falsifying set thus represents a stronger line.
+Every two-premise semantic parity inference has exactly the stated
+containment property. In particular a parity resolvent is covered
+by the two premises, according to the value of the pivot.
+A weakening repeats a single predecessor in the containment.
+Topological ordering therefore converts any $\Res$ refutation to
+Definition~\ref{def:affine} without adding nodes.
+
+Conversely, the two rules above simulate each semantic node in at
+most three nodes. We give the argument of Itsykson and
+Sokolov~\cite[Propositions 6.2--6.3]{ISearly} in the
+form stated in
+\cite[Section 2.2]{AIR}, allowing our convention for weakened inputs.
+The affine separator also appears in~\cite[Lemmas 6.5--6.6]{Braun}.
+Choose a linear clause $C_L$ with falsifying set $L$,
+using the empty clause for $\Omega$. An initial flat can be obtained
+in two nodes by weakening an input. Suppose $L\subseteq X_1\cup X_2$.
+If one premise covers $L$, weaken it. Otherwise take affine forms $u,v$
+vanishing respectively on $X_1,X_2$, with each nonzero somewhere on $L$.
+Such forms exist by choosing violated equations defining the flats.
+The image $(u,v)(L)$ contains $(1,0),(0,1)$ and omits $(1,1)$.
+It must omit $(0,0)$ as well, by closure under triple sums.
+Thus $L\cap\{u=0\}\subseteq X_1$ and $L\cap\{u=1\}\subseteq X_2$.
+Weaken the two premises to $C_L\vee(u=1)$ and $C_L\vee(u=0)$ and
+resolve, moving the constant of $u$ to the right. This uses at most
+three nodes per semantic node.
+
+\paragraph{Elementary upper bounds.}
+\begin{lemma}\label{lem:upper}
+An unsatisfiable CNF on $M$ bits admits a $\Res$ refutation with
+$3\cdot 2^M-1$ nodes. A satisfiable CNF admits no binary semantic
+affine refutation.
+\end{lemma}
+\begin{proof}
+For each full assignment take one violated clause and weaken it to
+the clause excluding exactly that assignment. Resolve the resulting
+$2^M$ clauses in pairs differing only in the last bit, then in the
+penultimate bit, and so on. There are $2\cdot 2^M$ input and weakening
+nodes and $2^M-1$ resolutions. For the second assertion a satisfying
+assignment lies in no initial flat, hence in no derived flat.
+\end{proof}
+
+For an unsatisfiable $\Psi_G$ there is also a PC refutation of
+degree at most $M$ over every field. For each assignment choose
+a clause it falsifies. Multiply the input polynomial successively by
+the matching literals on the remaining bits to obtain the point
+indicator. Multiplication by $1-x$ is effected by subtracting the
+multiple by $x$ from the current polynomial. Each input uses distinct
+bits, so no degree exceeds $M$. The sum over all assignments is
+$\prod_x(x+(1-x))=1$ as a formal polynomial.

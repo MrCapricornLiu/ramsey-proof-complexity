@@ -1,0 +1,24 @@
+# Lean builds and local replay outputs
+/.cache/
+/formal/.lake/
+*.olean
+*.ilean
+__pycache__/
+*.py[cod]
+
+# Local LaTeX builds
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.fdb_latexmk
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/paper/*.pdf
+/paper/*.synctex.gz
+/paper/*.toc
+
+# Editors
+.DS_Store
+*.swp
+*~

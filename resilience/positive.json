@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Resilience",
+  "solution_module": "Resilience",
+  "theorem_names": ["BinaryRamsey.Paper.resilience"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

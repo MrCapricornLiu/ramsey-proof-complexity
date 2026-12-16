@@ -1,0 +1,167 @@
+\section{A block filtration for polynomial calculus}\label{sec:descent}
+
+Work over a fixed field $\F$ and let $X=\cube b$.
+Throughout Sections~\ref{sec:descent} and~\ref{sec:random}, a
+coordinate means a whole block, and a label means its $b$ bits.
+The ambient space is the algebra $\cA=\F^{X^k}$ of all functions
+on full assignments, with pointwise multiplication. For an integer
+$\ell\ge 0$, let $U\subseteq\F^X$ be the span of the squarefree
+monomials of degree at most $\ell$. Fix a $k$-partite graph $H$.
+We may declare some vertices inactive. For $S\subseteq[k]$, let
+$\cK_S$ consist of those full assignments whose entries in $S$
+are active and form a clique. No condition is placed on the other
+entries, even when their labels name inactive vertices.
+In particular, $\cK_\varnothing=X^k$.
+Write
+\[
+ B_S=\{f\in\cA : f|_{\cK_S}=0\},\qquad
+ L_i=\{f\in\cA : \text{every section of $f$ in coordinate $i$ lies in $U$}\}.
+\]
+Here a section fixes all labels except the indicated one.
+We call such a function \emph{low at $i$}. We will use
+\[
+ L_J=\sum_{j\in J} L_j,\qquad
+ \cM(S,J)= B_S+L_J,\qquad
+ W(S)=\bigcap_{j\notin S} L_j .
+\]
+In particular $L_\varnothing=0$ and $B_\varnothing=0$.
+A subscript consisting of a single index denotes the corresponding
+one-coordinate space. We use the whole space for an empty intersection.
+When the graph or the active sets vary we add
+a superscript to $B$ and $\cM$.
+
+\begin{definition}[Detection]\label{def:detect}
+For a pivot $i\in S$ and $J\subseteq S\bs\{i\}$ consider the inclusion
+\begin{equation*}\label{eq:detect}
+  L_i\cap\cM(S,J) \ \subseteq\ \cM(S\bs\{i\},J).
+  \tag{D}
+\end{equation*}
+We say that the triple $(S,i,J)$ \emph{passes} over $\F$ if
+\eqref{eq:detect} holds for the given graph and active sets.
+It \emph{fails in some field} if the inclusion fails for at least
+one choice of field, using the same monomials to define $U$ throughout.
+Call $H$ \emph{regular through $r$} over $\F$ if every triple
+with $|S|\le r$ passes over $\F$.
+\end{definition}
+
+For $J=\varnothing$, the condition says that if a function low at
+$i$ vanishes on every $S$-clique, it already vanishes on all
+$(S\bs\{i\})$-cliques with the $i$-th entry arbitrary. For instance,
+if $\ell=0$ this requires that each such partial clique extend
+to $i$. For larger $\ell$ these possible extensions must determine all
+functions in $U$. The extra spaces $L_J$ account for cancellations between
+different low coordinates.
+
+Define two increasing sequences of subspaces
+\[
+ \cW_q=\sum_{|S|\le q} W(S),\qquad
+ \cI_q=\sum_{|S|\le q} \bigl(B_S\cap W(S)\bigr).
+\]
+A monomial of degree less than $r(\ell+1)$ has at most $r-1$
+blocks of degree greater than $\ell$. On evaluating on the cube
+we can replace every positive power of a bit by that bit. Thus
+every polynomial of this degree evaluates into $\cW_{r-1}$.
+Multiplication by an arbitrary function of the $i$-th label
+sends $B_S\cap W(S)$ into $B_{S\cup\{i\}}\cap W(S\cup\{i\})$,
+so it sends $\cI_q$ into $\cI_{q+1}$.
+We need to return to $\cI_q$ whenever the result still belongs to
+$\cW_q$.
+
+Here is why extension of cliques alone can fail to do this. Take two
+parts with one bit each, $\ell=0$, all vertices active, and edges
+exactly between matching labels. Every vertex extends across the
+other part. Yet over $\F_2$ the function $x_1+x_2$ vanishes on all
+edges and is a sum of two one-block functions. Thus it belongs to
+$\cI_2\cap\cW_1$, although $\cI_1=0$. Detection with $J$ containing
+the other coordinate rules out precisely this kind of cancellation.
+
+We give a more symmetric formulation. The next two results work
+on any finite nonempty $X$ with a subspace $U$ containing the
+constants. They only use that legality on $S$ depends on the entries
+in $S$ and implies legality on every subset of $S$.
+
+\begin{lemma}[Splitting cancellations]\label{lem:split}
+For fixed $S$, all the inclusions \eqref{eq:detect} on $S$ hold
+if and only if for every $K\subseteq S$,
+\begin{equation}\label{eq:part}
+ B_S\cap L_K=\sum_{i\in K}\left(B_{S\bs\{i\}}\cap L_i\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a linear projection onto $U$ and let $\pi_i$ apply that
+projection to each $i$-section. Any linear operator acting in
+coordinate $i$ preserves $L_j$ for $j\ne i$, since the new
+$j$-sections are linear combinations of old ones. It preserves
+$B_T$ when $i\notin T$, since legality on $T$ is independent of
+the $i$-th entry.
+
+Assume detection. The right side is contained in the left side.
+For the other inclusion induct on $|K|$, starting with $L_\varnothing=0$.
+Write $K=J\cup\{i\}$ with $i\notin J$, and express
+$f\in B_S\cap L_K$ as $p+w$ with $p\in L_i$ and $w\in L_J$.
+Then $p=f-w\in\cM(S,J)$. By detection $p=g+v$ for
+$g\in B_{S\bs\{i\}}$ and $v\in L_J$. Since $\pi_i p=p$,
+\[
+ \pi_i g\in B_{S\bs\{i\}}\cap L_i,\qquad
+ f-\pi_i g=w+\pi_i v\in B_S\cap L_J .
+\]
+Apply induction to this difference.
+
+Conversely, given $p\in L_i$ with $p=a+w$, $a\in B_S$,
+$w\in L_J$, apply \eqref{eq:part} to $a=p-w$ and $K=J\cup\{i\}$.
+All terms except the $i$-term belong to $L_J$, so
+$p\in\cM(S\bs\{i\},J)$.
+\end{proof}
+
+\begin{lemma}[Descent]\label{lem:descent}
+If \eqref{eq:detect} holds for all triples with $|S|=q+1$, then
+\begin{equation}\label{eq:step}
+ \cI_{q+1}\cap\cW_q=\cI_q .
+\end{equation}
+Conversely, \eqref{eq:step} implies \eqref{eq:detect} for all triples
+with $|S|=q+1$ and $J=S\bs\{i\}$.
+\end{lemma}
+\begin{proof}
+Express $f\in\cI_{q+1}\cap\cW_q$ as a sum of $f_T\in B_T\cap W(T)$
+with one summand for each $|T|\le q+1$. For $|S|=q+1$, every $T\ne S$
+in the sum misses some index of $S$, so $f_T\in L_S$.
+The same argument gives $\cW_q\subseteq L_S$. Subtraction yields
+$f_S\in B_S\cap L_S$. Use \eqref{eq:part} with $K=S$, then apply
+the projections $\pi_j$ for all $j\notin S$ to both sides of the
+decomposition of $f_S$. They fix $f_S$ and send each $i$-term into
+$B_{S\bs\{i\}}\cap W(S\bs\{i\})$. Thus $f_S\in\cI_q$.
+Eliminating each top summand proves the forward inclusion
+in \eqref{eq:step}. The reverse inclusion follows from the definitions.
+
+Now assume \eqref{eq:step} and put $J=S\bs\{i\}$. Given
+$p\in L_i$ with $p=a+w$, $a\in B_S$, $w\in L_J$, freeze all
+coordinates outside $S$. The resulting $a'$ belongs to $B_S\cap W(S)$.
+It also belongs to $\cW_q$, since each low summand of $p-w$ after
+freezing lies in some $W(S\bs\{j\})$ for $j\in S$. Here it matters
+that constants belong to $U$. Hence $a'\in\cI_q$.
+Every summand of $\cI_q$ lies in $\cM(J,J)$, since its index set
+either equals $J$ or misses a member of $J$. Reassemble the slices
+of $a$ by multiplying by point indicators outside $S$ and summing.
+These operations preserve $\cM(J,J)$, so $a$ and then $p$ belong
+to $\cM(J,J)$, as required.
+\end{proof}
+
+\begin{proposition}\label{prop:pc}
+If $H$ is regular through $r\ge3$ and all vertices are active, then
+$\bclq(H)$ has no polynomial calculus refutation of degree below
+$r(\ell+1)$ over $\F$.
+\end{proposition}
+\begin{proof}
+The constant $1$ belongs to $\cW_0$. If it were in $\cI_{r-1}$,
+repeated descent would put it in $\cI_0=0$.
+We show that every line of a derivation below the degree threshold
+evaluates into $\cI_{r-1}$. Boolean axioms evaluate to zero.
+A nonedge axiom for parts $i,j$ vanishes on $\cK_{\{i,j\}}$
+and is constant in all other coordinates. Since $1\in U$, its
+evaluation therefore lies in $B_{\{i,j\}}\cap W(\{i,j\})$,
+hence in $\cI_2\subseteq\cI_{r-1}$ by $r\ge3$.
+Linear combinations preserve the invariant.
+Multiplication by a bit puts the result in $\cI_r$, and the degree
+bound puts it in $\cW_{r-1}$. Lemma~\ref{lem:descent} proves the
+invariant for this line as well.
+\end{proof}

@@ -1,0 +1,61 @@
+\section{Returning to the original variables}\label{sec:transfer}
+
+We now return to a Ramsey instance with $N=2^m$, $k=3m$,
+$M=3m^2+1$. Fix a common split of the $m$ coordinates into
+$m-b$ prefix bits and $b$ free bits before sampling the graph.
+Choose distinct $(m-b)$-bit prefixes $p_i$ for the $k$ positions.
+Pin $y=1$ and
+$x_i=p_i x'_i$, where juxtaposition denotes concatenation and
+$x'_i\in\cube b$. The sets $X_i=\{p_i u:u\in\cube b\}$ are disjoint.
+Write $H$ for the $k$-partite graph of the cross-edges between these
+sets, labeled within each part by the suffix. All vertices of $H$ are active.
+If the labeling and prefixes are fixed before sampling the graph,
+these edges are independent fair bits. Section~\ref{sec:uniform}
+will remove the restriction on the labeling.
+
+The restriction sends every collision polynomial to zero.
+An edge clause is satisfied by the selector. For a nonedge $(u,v)$
+the selector contributes one to the falsity polynomial. A mismatching
+prefix makes this polynomial zero, and otherwise the polynomial
+becomes exactly the corresponding nonedge axiom of $\bclq(H)$.
+Conversely, every missing cross-edge of $H$ arises from a unique
+ordered pair $(p_i u',p_j v')$ with $i<j$.
+
+\begin{lemma}\label{lem:lift}
+Let $512\le b\le m$, $r=\floor{b/8}$ and $\ell=\floor{b/32}$.
+Fix a labeling and $k$ distinct prefixes of length $m-b$. Let $H$
+be the fully active multipartite graph obtained by the restriction
+above.
+Suppose $H$ is regular through $r$ over a field $\F$.
+Then every polynomial calculus refutation of $\Psi_G$ over $\F$
+has degree at least $\Thres(b)$.
+If $\F=\F_2$, every binary semantic affine refutation with $s$ nodes
+satisfies $2s\ge\exp(zt/2)$ whenever $t$ is a positive integer and
+\begin{equation}\label{eq:parameters}
+  2m+1\le t,\qquad 3t+2<\Thres(b),\qquad
+  0<z\le 1/4,\qquad 8zM\le t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Substituting $y=1$ and $x_i=p_i x'_i$ into a PC refutation of $\Psi_G$
+does not increase degree and converts every clause polynomial and
+Boolean axiom into either an input of $\bclq(H)$, a Boolean axiom on
+a free bit, or $0$ (which is derivable in degree $2$ by subtracting a
+Boolean axiom from itself; any refutation of $\Psi_G$ uses a clause
+polynomial and thus has degree at least $2$). Multiplying by a pinned
+bit reduces to scalar multiplication, so the substituted lines form a
+PC refutation of $\bclq(H)$ of no larger degree. Proposition~\ref{prop:pc}
+therefore gives the degree bound.
+
+For the binary semantic result, let $\pi$ be restriction of
+$\F_2$-valued functions to the indicated subcube and set
+$I=\pi^{-1}(\cI_{r-1})$, using $H$ to define $\cI_{r-1}$.
+This subspace of functions on the original $M$ bits contains the
+clause falsity indicators and excludes $1$ by descent.
+If $f\in I\cap V_j$ with $j<3t+2$, multiplying by an original
+bit $x$ sends $\pi(f)$ into $\cI_r$, since $\pi(x)$ is a
+constant or a function of a single block. Also
+$\pi(xf)\in\cW_{r-1}$ since its degree is at most $j+1<\Thres(b)$.
+Descent gives $xf\in I$. Apply Theorem~\ref{thm:affine} on the
+original variables, with input width $2m+1$.
+\end{proof}

@@ -1,0 +1,7 @@
+Falsity products: 37449 pairs of a clause and an assignment on 0 to 5 bits.
+Seven graphs extend every label. Both matchings fail the cancellation test.
+Four labels in the three-cube: 58/70 full rank over Q, 2 of these fail over F2.
+Packing: 9009 integer lines checked. Modulo 4 two different lines can share an edge.
+Rank comparison: 540 exact subset counts and all applicable binomial ratios.
+Arithmetic at 786432 successive m values starting at 8388608.
+Finite examples passed. No proof verification performed.
