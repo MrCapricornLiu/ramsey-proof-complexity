@@ -3,6 +3,8 @@ message: "Please cite the accompanying preprint when using the proofs or verific
 title: "Polynomial Calculus and Resolution over Parities on Random Ramsey Formulas"
 version: "1.0.0"
 type: software
+license: MIT
+date-released: "2026-12-16"
 authors:
   - family-names: Liu
     given-names: Chenghao
@@ -19,6 +21,7 @@ keywords:
 preferred-citation:
   type: unpublished
   status: preprint
+  license: CC-BY-4.0
   title: "Polynomial Calculus and Resolution over Parities on Random Ramsey Formulas"
   authors:
     - family-names: Liu

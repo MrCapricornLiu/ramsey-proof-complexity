@@ -1,0 +1,42 @@
+Polynomial Calculus and Resolution over Parities on Random Ramsey Formulas
+
+Paper and documentation (CC-BY-4.0)
+-----------------------------------
+
+The paper by Chenghao Liu and GPT 6.3 Astra, including the PDF, the LaTeX
+sources in paper/ and the accompanying documentation, is licensed under
+the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+Source: https://github.com/MrCapricornLiu/ramsey-proof-complexity
+
+Code and verification materials (MIT)
+-------------------------------------
+
+The MIT License below applies to the Lean sources, scripts, configuration
+files and machine-readable verification records. Third-party works and
+dependencies retain their original terms.
+
+MIT License
+
+Copyright (c) 2026 Chenghao Liu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.

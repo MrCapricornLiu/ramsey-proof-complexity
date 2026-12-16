@@ -62,3 +62,7 @@ Chenghao Liu initiated and directed the research, co-designed the multi-agent wo
   url = {https://github.com/MrCapricornLiu/ramsey-proof-complexity}
 }
 ```
+
+## License
+
+The paper, LaTeX sources and documentation are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean proofs, scripts and machine-readable verification records are available under the [MIT License](LICENSE).

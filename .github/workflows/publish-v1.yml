@@ -1,0 +1,37 @@
+name: Publish the v1.0.0 preprint
+
+on:
+  push:
+    tags: ['v1.0.0']
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.repository == 'MrCapricornLiu/ramsey-proof-complexity' && github.event.created && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      PAPER: Polynomial Calculus and Resolution over Parities on Random Ramsey Formulas.pdf
+    steps:
+      - name: Verify the tagged files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git fetch --quiet --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_REF"
+          test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+          sha256sum --check --strict --quiet SHA256SUMS
+          test -s "$PAPER"
+      - name: Publish the preprint and attach the verified PDF
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$GITHUB_REF_NAME" "$PAPER#$PAPER" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "${PAPER%.pdf}" --notes-file .github/release-v1.0.0.md
