@@ -1,7 +1,5 @@
 # Polynomial Calculus and Resolution over Parities on Random Ramsey Formulas
 
-**[Chenghao Liu](mailto:chliu@stu.pku.edu.cn)** (Peking University) · **GPT 6.3 Astra**
-
 [**Read the paper (PDF)**](Polynomial%20Calculus%20and%20Resolution%20over%20Parities%20on%20Random%20Ramsey%20Formulas.pdf) · [LaTeX](paper/main.tex) · [Theorems in Lean](verification/INDEX.md) · [Verification scope](VERIFICATION.md) · [Reproduce the checks](REPRODUCE.md)
 
 ## Abstract
@@ -47,21 +45,9 @@ python3 -I -B -S verification/check.py
 
 This checks file hashes, references and the correspondence with recorded declarations. For a fresh Lean build and proof replay, follow the [reproduction guide](REPRODUCE.md). It also explains how to compile the paper and run the finite examples.
 
-## Contributions and AI use
+## Research process
 
-Chenghao Liu initiated and directed the research, co-designed the multi-agent workflow, selected the results and coordinated review. GPT 6.3 Astra carried out the main mathematical work, including proofs, experiments, Lean formalization and drafting. GPT 6.3 Astra, Claude Opus 5.5 and Gemini 4 Neon reviewed drafts. See [Contributions and AI Use](paper/main.tex#L78) in the paper.
-
-## Citation
-
-```bibtex
-@misc{liu2026ramsey,
-  author = {Liu, Chenghao and {GPT 6.3 Astra}},
-  title = {Polynomial Calculus and Resolution over Parities on Random {Ramsey} Formulas},
-  year = {2026},
-  note = {Preprint, version 1.0.0},
-  url = {https://github.com/MrCapricornLiu/ramsey-proof-complexity}
-}
-```
+The project used a multi-agent workflow to explore proof strategies, test intermediate claims and formalize proofs in Lean. The paper describes the workflow and review process in [Contributions and AI Use](paper/main.tex#L78).
 
 ## License
 
