@@ -1,8 +1,8 @@
-name: Publish the v1.0.0 preprint
+name: Publish the v1.0.1 preprint
 
 on:
   push:
-    tags: ['v1.0.0']
+    tags: ['v1.0.1']
 
 permissions: {}
 
@@ -34,4 +34,4 @@ jobs:
           set -euo pipefail
           gh release create "$GITHUB_REF_NAME" "$PAPER#$PAPER" \
             --repo "$GITHUB_REPOSITORY" --verify-tag \
-            --title "${PAPER%.pdf}" --notes-file .github/release-v1.0.0.md
+            --title "${PAPER%.pdf}" --notes-file .github/release-v1.0.1.md

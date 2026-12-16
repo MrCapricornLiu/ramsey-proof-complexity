@@ -47,7 +47,7 @@ This checks file hashes, references and the correspondence with recorded declara
 
 ## Research process
 
-The project used a multi-agent workflow to explore proof strategies, test intermediate claims and formalize proofs in Lean. The paper describes the workflow and review process in [Contributions and AI Use](paper/main.tex#L78).
+The project used a multi-agent workflow to explore proof strategies, test intermediate claims and formalize proofs in Lean. The paper describes the workflow and review process in [Contributions and AI Use](paper/main.tex#L77).
 
 ## License
 
