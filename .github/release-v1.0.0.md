@@ -10,4 +10,4 @@ This release includes the PDF, LaTeX sources, Lean 4 proofs, a statement-by-stat
 
 The paper and documentation are licensed under CC BY 4.0. The Lean proofs and scripts use the MIT License. See the [license terms](https://github.com/MrCapricornLiu/ramsey-proof-complexity/blob/main/LICENSE).
 
-Current manuscript PDF SHA-256 · `ba99a3bce13a1d07a934e01ca7fdda27116e05ec0f88ccf290d902f526fb8762`
+Current manuscript PDF SHA-256 · `9d7146b65798a466e1cd15b2757462d953cd4b1d63b0428f6c15108b1fb7fd80`
