@@ -49,6 +49,20 @@ This checks file hashes, references and the correspondence with recorded declara
 
 The project used a multi-agent workflow to explore proof strategies, test intermediate claims and formalize proofs in Lean. The paper describes the workflow and review process in [Contributions and AI Use](paper/main.tex#L77).
 
+## Citation
+
+See [CITATION.cff](CITATION.cff) for the citation metadata.
+
+```bibtex
+@misc{liu2026ramsey,
+  author       = {Chenghao Liu and {GPT 6.3 Astra}},
+  title        = {Polynomial Calculus and Resolution over Parities on Random {Ramsey} Formulas},
+  year         = {2026},
+  note         = {Preprint},
+  howpublished = {\url{https://github.com/MrCapricornLiu/ramsey-proof-complexity}}
+}
+```
+
 ## License
 
 The paper, LaTeX sources and documentation are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Lean proofs, scripts and machine-readable verification records are available under the [MIT License](LICENSE).

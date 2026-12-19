@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using the proofs or verification tools."
+title: "Polynomial Calculus and Resolution over Parities on Random Ramsey Formulas"
+type: software
+authors:
+  - family-names: "Liu"
+    given-names: "Chenghao"
+    affiliation: "Peking University"
+  - name: "GPT 6.3 Astra"
+repository-code: "https://github.com/MrCapricornLiu/ramsey-proof-complexity"
+url: "https://github.com/MrCapricornLiu/ramsey-proof-complexity"
+license: MIT
+keywords:
+  - proof complexity
+  - Ramsey theory
+  - polynomial calculus
+  - resolution over parities
+  - Lean 4
+  - formal verification
+preferred-citation:
+  type: unpublished
+  status: preprint
+  license: CC-BY-4.0
+  title: "Polynomial Calculus and Resolution over Parities on Random Ramsey Formulas"
+  authors:
+    - family-names: Liu
+      given-names: Chenghao
+      affiliation: Peking University
+    - name: "GPT 6.3 Astra"
+  year: 2026
+  url: "https://github.com/MrCapricornLiu/ramsey-proof-complexity"
